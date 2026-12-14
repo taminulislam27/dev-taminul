@@ -2,7 +2,9 @@
 
 import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, Mail, MessageCircle, MessageSquare, X } from "lucide-react";
+import { AnimatePresence, motion } from "motion/react";
 import { site } from "@/lib/site";
+import { EASE_OUT } from "./reveal";
 
 const whatsappHref = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(
   "Hi Taminul, I found your website and wanted to say hello.",
@@ -41,12 +43,18 @@ export function ContactWidget() {
 
   return (
     <div ref={rootRef} className="fixed bottom-4 right-4 z-50 flex flex-col items-end gap-3 print:hidden sm:bottom-6 sm:right-6">
-      {open && (
-        <div
+      <AnimatePresence>
+        {open && (
+        <motion.div
           id="connect-panel"
           role="dialog"
           aria-label="Let's connect"
           className="w-[calc(100vw-2rem)] max-w-sm rounded-3xl border border-border bg-card p-5 shadow-2xl shadow-black/30"
+          style={{ transformOrigin: "bottom right" }}
+          initial={{ opacity: 0, y: 12, scale: 0.96 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          exit={{ opacity: 0, y: 12, scale: 0.96 }}
+          transition={{ duration: 0.22, ease: EASE_OUT }}
         >
           <div className="flex items-start gap-4">
             <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-muted text-accent">
@@ -125,8 +133,9 @@ export function ContactWidget() {
           </ul>
 
           <p className="mt-4 text-center text-xs text-muted-foreground">Usually around? Feel free to say hello!</p>
-        </div>
-      )}
+        </motion.div>
+        )}
+      </AnimatePresence>
 
       <button
         ref={toggleRef}
@@ -135,9 +144,21 @@ export function ContactWidget() {
         aria-expanded={open}
         aria-controls="connect-panel"
         aria-label={open ? "Close widget" : "Let's connect"}
-        className="flex h-14 w-14 items-center justify-center rounded-full bg-accent text-accent-foreground shadow-lg shadow-black/30 transition-transform hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-2"
+        className="flex h-14 w-14 items-center justify-center rounded-full bg-accent text-accent-foreground shadow-lg shadow-black/30 transition-transform duration-300 ease-[var(--ease-out-expo)] hover:scale-105 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 motion-reduce:transition-none"
       >
-        {open ? <X size={24} aria-hidden /> : <MessageCircle size={24} aria-hidden />}
+        <AnimatePresence mode="wait" initial={false}>
+          <motion.span
+            key={open ? "close" : "open"}
+            aria-hidden
+            className="inline-flex"
+            initial={{ opacity: 0, rotate: -60, scale: 0.7 }}
+            animate={{ opacity: 1, rotate: 0, scale: 1 }}
+            exit={{ opacity: 0, rotate: 60, scale: 0.7 }}
+            transition={{ duration: 0.16, ease: EASE_OUT }}
+          >
+            {open ? <X size={24} /> : <MessageCircle size={24} />}
+          </motion.span>
+        </AnimatePresence>
       </button>
     </div>
   );

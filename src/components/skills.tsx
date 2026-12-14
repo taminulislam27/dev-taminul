@@ -2,6 +2,7 @@ import type { LucideIcon } from "lucide-react";
 import { Braces, Database, Layers, Sparkles, Wrench } from "lucide-react";
 import { resume } from "@/lib/resume";
 import { Card, Tag } from "./section";
+import { Reveal } from "./reveal";
 
 // Keys must match the group names in resume.ts skills.
 const icons: Record<string, LucideIcon> = {
@@ -15,10 +16,11 @@ const icons: Record<string, LucideIcon> = {
 export function SkillsGrid() {
   return (
     <div className="grid gap-4 sm:grid-cols-2">
-      {resume.skills.map((group) => {
+      {resume.skills.map((group, i) => {
         const Icon = icons[group.group] ?? Braces;
         return (
-          <Card key={group.group} className="h-full">
+          <Reveal key={group.group} className="h-full" delay={Math.min(i, 5) * 0.07}>
+          <Card className="h-full">
             <div className="flex items-center gap-3">
               <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-accent/10 text-accent">
                 <Icon size={19} aria-hidden />
@@ -36,6 +38,7 @@ export function SkillsGrid() {
               ))}
             </ul>
           </Card>
+          </Reveal>
         );
       })}
     </div>

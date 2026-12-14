@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Hind_Siliguri, Inter, JetBrains_Mono } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
+import { MotionConfig } from "motion/react";
 import "./globals.css";
 import { ThemeProvider } from "@/components/theme-provider";
 import { Navbar } from "@/components/navbar";
@@ -50,6 +51,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" suppressHydrationWarning className={`${inter.variable} ${jetbrains.variable} ${bangla.variable}`}>
       <body className="flex min-h-screen flex-col">
+        {/* Without JavaScript the scroll-reveal initial states would leave content
+            invisible, so force revealed elements visible. */}
+        <noscript>
+          <style>{`[data-reveal], [data-code-line] { opacity: 1 !important; transform: none !important; }`}</style>
+        </noscript>
+        <MotionConfig reducedMotion="user">
         <ThemeProvider>
           <a
             href="#main"
@@ -65,6 +72,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <ContactWidget />
           <ClickBurst />
         </ThemeProvider>
+        </MotionConfig>
         {/* Visitor counts and page views. Needs to be switched on once in the Vercel dashboard (see LAUNCH.md). */}
         <Analytics />
       </body>

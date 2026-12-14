@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { Reveal } from "./reveal";
 
 export function Section({
   id,
@@ -21,7 +22,7 @@ export function Section({
 }) {
   return (
     <section id={id} className={cn("mx-auto max-w-5xl scroll-mt-24 px-4 py-14 sm:px-6", className)}>
-      <div className="mb-8 flex flex-wrap items-end justify-between gap-3">
+      <Reveal className="mb-8 flex flex-wrap items-end justify-between gap-3">
         <div>
           <h2 className="text-2xl font-bold tracking-tight">{title}</h2>
           {subtitle && <p className="mt-2 max-w-xl text-muted-foreground">{subtitle}</p>}
@@ -29,12 +30,17 @@ export function Section({
         {href && (
           <Link
             href={href}
-            className="inline-flex items-center gap-1 text-sm text-accent underline-offset-4 hover:underline"
+            className="group inline-flex items-center gap-1 text-sm text-accent underline-offset-4 hover:underline"
           >
-            {hrefLabel ?? "View all"} <ArrowRight size={14} />
+            {hrefLabel ?? "View all"}{" "}
+            <ArrowRight
+              size={14}
+              aria-hidden
+              className="transition-transform duration-300 group-hover:translate-x-0.5 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0"
+            />
           </Link>
         )}
-      </div>
+      </Reveal>
       {children}
     </section>
   );
@@ -42,7 +48,12 @@ export function Section({
 
 export function Card({ className, children }: { className?: string; children: React.ReactNode }) {
   return (
-    <div className={cn("rounded-xl border border-border bg-card p-5 transition-colors hover:border-accent/60", className)}>
+    <div
+      className={cn(
+        "rounded-xl border border-border bg-card p-5 transition-[border-color,transform] duration-300 ease-[var(--ease-out-expo)] hover:border-accent/60",
+        className,
+      )}
+    >
       {children}
     </div>
   );

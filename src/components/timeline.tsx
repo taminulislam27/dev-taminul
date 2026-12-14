@@ -1,11 +1,12 @@
 import { cn } from "@/lib/utils";
+import { Reveal } from "./reveal";
 
 type Item = { period: string; role: string; org: string; status: "Ongoing" | "Ended" };
 
 export function Timeline({ items }: { items: readonly Item[] }) {
   return (
     <ol className="space-y-5 border-l border-border pl-5">
-      {items.map((t) => (
+      {items.map((t, i) => (
         <li key={`${t.org}-${t.period}-${t.role}`} className="relative">
           <span
             className={cn(
@@ -13,9 +14,11 @@ export function Timeline({ items }: { items: readonly Item[] }) {
               t.status === "Ongoing" ? "bg-accent" : "bg-muted-foreground/50",
             )}
           />
-          <p className="font-mono text-xs text-muted-foreground">{t.period}</p>
-          <p className="font-medium">{t.role}</p>
-          <p className="text-sm text-muted-foreground">{t.org}</p>
+          <Reveal delay={Math.min(i, 5) * 0.06} y={8}>
+            <p className="font-mono text-xs text-muted-foreground">{t.period}</p>
+            <p className="font-medium">{t.role}</p>
+            <p className="text-sm text-muted-foreground">{t.org}</p>
+          </Reveal>
         </li>
       ))}
     </ol>

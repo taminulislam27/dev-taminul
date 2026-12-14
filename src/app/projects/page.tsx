@@ -17,8 +17,8 @@ export default function ProjectsPage() {
     <>
       <PageHeader title="Projects" subtitle="Things I've built, and the tools I used to build them." />
       <div className="mx-auto grid max-w-5xl gap-4 px-4 pb-10 sm:px-6 md:grid-cols-2">
-        {projects.map((p) => (
-          <ProjectCard key={p.slug} project={p} detailed />
+        {projects.map((p, i) => (
+          <ProjectCard key={p.slug} project={p} detailed index={i} />
         ))}
       </div>
       <GithubActivity />

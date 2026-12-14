@@ -15,6 +15,8 @@
   /* Darker sky blue: 5.7:1 on the light background, which passes WCAG AA for normal text (#0284c7 was 3.9:1). */
   --accent: #0369a1;
   --accent-foreground: #ffffff;
+  /* Site-wide easing for CSS transitions; mirrored as EASE_OUT in src/components/reveal.tsx */
+  --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
   /* code token colors */
   --tok-keyword: #7c3aed;
   --tok-string: #15803d;
@@ -116,6 +118,22 @@ body {
   background: color-mix(in oklab, var(--accent) 30%, transparent);
 }
 
+/* Blinking block caret for the typewriter and code card. Solid while typing,
+   blinking while holding; disabled under reduced-motion (see below). */
+@keyframes caret-blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+
+.caret-blink {
+  animation: caret-blink 1.06s step-end infinite;
+}
+
 :focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
@@ -125,5 +143,15 @@ body {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  /* Kill CSS-driven motion (hover transforms, pulses, transitions). JS-driven
+     motion is handled separately via MotionConfig/useReducedMotion. */
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }

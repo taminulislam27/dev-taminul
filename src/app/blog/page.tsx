@@ -21,7 +21,7 @@ export default async function BlogPage() {
         {posts.length === 0 ? (
           <p className="text-muted-foreground">No posts yet. Check back soon.</p>
         ) : (
-          posts.map((p) => <PostCard key={p.slug} post={p} />)
+          posts.map((p, i) => <PostCard key={p.slug} post={p} index={i} />)
         )}
         <p className="pt-4 text-sm text-muted-foreground">
           <a href="/feed.xml" className="text-accent underline-offset-4 hover:underline">

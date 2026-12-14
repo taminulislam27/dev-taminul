@@ -4,9 +4,11 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
+import { AnimatePresence, motion } from "motion/react";
 import { nav, site } from "@/lib/site";
 import { cn } from "@/lib/utils";
 import { ThemeToggle } from "./theme-toggle";
+import { EASE_OUT } from "./reveal";
 
 export function Navbar() {
   const pathname = usePathname();
@@ -44,23 +46,42 @@ export function Navbar() {
               href={item.href}
               aria-current={isActive(item.href) ? "page" : undefined}
               className={cn(
-                "rounded-md px-3 py-2 text-sm transition-colors hover:text-foreground",
+                "relative rounded-md px-3 py-2 text-sm transition-colors hover:text-foreground",
                 isActive(item.href) ? "text-foreground" : "text-muted-foreground",
               )}
             >
-              {item.label}
+              {isActive(item.href) && (
+                <motion.span
+                  layoutId="nav-active-pill"
+                  aria-hidden
+                  className="absolute inset-0 rounded-md bg-muted"
+                  transition={{ duration: 0.3, ease: EASE_OUT }}
+                />
+              )}
+              <span className="relative z-10">{item.label}</span>
             </Link>
           ))}
           <Link
             href="/resume"
             aria-current={isActive("/resume") ? "page" : undefined}
-            className="ml-2 rounded-md px-3 py-2 text-sm text-muted-foreground transition-colors hover:text-foreground"
+            className={cn(
+              "relative ml-2 rounded-md px-3 py-2 text-sm transition-colors hover:text-foreground",
+              isActive("/resume") ? "text-foreground" : "text-muted-foreground",
+            )}
           >
-            Resume
+            {isActive("/resume") && (
+              <motion.span
+                layoutId="nav-active-pill"
+                aria-hidden
+                className="absolute inset-0 rounded-md bg-muted"
+                transition={{ duration: 0.3, ease: EASE_OUT }}
+              />
+            )}
+            <span className="relative z-10">Resume</span>
           </Link>
           <Link
             href="/#contact"
-            className="ml-1 rounded-md bg-accent px-3 py-2 text-sm font-medium text-accent-foreground transition-opacity hover:opacity-90"
+            className="ml-1 rounded-md bg-accent px-3 py-2 text-sm font-medium text-accent-foreground transition-[opacity,transform] duration-300 ease-[var(--ease-out-expo)] hover:opacity-90 active:scale-[0.98] motion-reduce:transition-none"
           >
             Hire me
           </Link>
@@ -81,8 +102,17 @@ export function Navbar() {
         </div>
       </div>
 
-      {open && (
-        <nav id="mobile-menu" aria-label="Mobile" className="border-t border-border md:hidden">
+      <AnimatePresence>
+        {open && (
+        <motion.nav
+          id="mobile-menu"
+          aria-label="Mobile"
+          className="border-t border-border md:hidden"
+          initial={{ opacity: 0, y: -8 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: -8 }}
+          transition={{ duration: 0.2, ease: EASE_OUT }}
+        >
           <ul className="mx-auto flex max-w-5xl flex-col px-4 py-2 sm:px-6">
             {nav.map((item) => (
               <li key={item.href}>
@@ -119,8 +149,9 @@ export function Navbar() {
               </Link>
             </li>
           </ul>
-        </nav>
-      )}
+        </motion.nav>
+        )}
+      </AnimatePresence>
     </header>
   );
 }

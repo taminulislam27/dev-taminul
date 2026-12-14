@@ -29,8 +29,8 @@ export default async function TagPage({ params }: Props) {
       <PageHeader title={`#${tag}`} subtitle={`${filtered.length} post${filtered.length === 1 ? "" : "s"} on this topic.`} />
       <TagFilter tags={tags} active={tag} />
       <div className="mx-auto max-w-5xl space-y-4 px-4 pb-20 sm:px-6">
-        {filtered.map((p) => (
-          <PostCard key={p.slug} post={p} />
+        {filtered.map((p, i) => (
+          <PostCard key={p.slug} post={p} index={i} />
         ))}
       </div>
     </>

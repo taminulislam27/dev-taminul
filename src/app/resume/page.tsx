@@ -71,8 +71,8 @@ export default function ResumePage() {
           <div className="grid gap-4 sm:grid-cols-2">
             {projects
               .filter((p) => p.slug === "fixmate" || p.slug === "studiospace")
-              .map((p) => (
-                <ProjectCard key={p.slug} project={p} />
+              .map((p, i) => (
+                <ProjectCard key={p.slug} project={p} index={i} />
               ))}
           </div>
           <p className="mt-4 text-sm text-muted-foreground">

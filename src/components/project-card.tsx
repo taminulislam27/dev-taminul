@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowRight, Check, ExternalLink } from "lucide-react";
 import type { Project } from "@/lib/projects";
 import { Card, Tag } from "./section";
+import { Reveal } from "./reveal";
 
 function LinkOut({ href, children }: { href: string; children: React.ReactNode }) {
   return (
@@ -17,9 +18,19 @@ function LinkOut({ href, children }: { href: string; children: React.ReactNode }
   );
 }
 
-export function ProjectCard({ project, detailed = false }: { project: Project; detailed?: boolean }) {
+export function ProjectCard({
+  project,
+  detailed = false,
+  index = 0,
+}: {
+  project: Project;
+  detailed?: boolean;
+  /** Position in its grid, used only to stagger the entrance. */
+  index?: number;
+}) {
   return (
-    <Card className="group flex h-full flex-col">
+    <Reveal className="h-full" delay={Math.min(index, 5) * 0.07}>
+    <Card className="group flex h-full flex-col hover:-translate-y-1 motion-reduce:hover:translate-y-0">
       {project.image && (
         <div className="relative mb-4 aspect-[16/9] overflow-hidden rounded-lg border border-border bg-muted">
           <Image
@@ -68,9 +79,14 @@ export function ProjectCard({ project, detailed = false }: { project: Project; d
           {project.caseStudy && (
             <Link
               href={`/projects/${project.slug}`}
-              className="inline-flex items-center gap-1 text-sm font-medium text-accent underline-offset-4 hover:underline"
+              className="group/link inline-flex items-center gap-1 text-sm font-medium text-accent underline-offset-4 hover:underline"
             >
-              View details <ArrowRight size={13} aria-hidden />
+              View details{" "}
+              <ArrowRight
+                size={13}
+                aria-hidden
+                className="transition-transform duration-300 group-hover/link:translate-x-0.5 motion-reduce:transition-none motion-reduce:group-hover/link:translate-x-0"
+              />
             </Link>
           )}
           {project.live && <LinkOut href={project.live}>Live site</LinkOut>}
@@ -78,5 +94,6 @@ export function ProjectCard({ project, detailed = false }: { project: Project; d
         </div>
       )}
     </Card>
+    </Reveal>
   );
 }

@@ -10,7 +10,7 @@ import {
   Quote,
   Server,
 } from "lucide-react";
-import { aboutParagraphs, site, socials, stats } from "@/lib/site";
+import { aboutParagraphs, heroRoles, site, socials, stats } from "@/lib/site";
 import { featuredProjects } from "@/lib/projects";
 import { resume } from "@/lib/resume";
 import { services, serviceProcess } from "@/lib/services";
@@ -22,6 +22,9 @@ import { JsonLd } from "@/components/json-ld";
 import { ContactForm } from "@/components/contact-form";
 import { ContactDetails } from "@/components/contact-details";
 import { SkillsGrid } from "@/components/skills";
+import { Reveal } from "@/components/reveal";
+import { Typewriter } from "@/components/typewriter";
+import { CodeCard } from "@/components/code-card";
 import { SocialLinks } from "@/components/social-links";
 import { getAllPosts } from "@/lib/posts";
 import { photos } from "@/lib/gallery";
@@ -65,21 +68,39 @@ export default async function Home() {
 
       <section className="hero-glow mx-auto grid max-w-5xl items-center gap-10 px-4 pb-16 pt-16 sm:px-6 sm:pt-24 md:grid-cols-[1fr_auto]">
         <div>
-          <p className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-3 py-1 text-xs font-medium text-muted-foreground">
-            <span aria-hidden className="h-2 w-2 rounded-full bg-emerald-500 motion-safe:animate-pulse" />
-            {site.availability}
-          </p>
-          <p className="mt-5 font-mono text-sm text-accent">Hello, world.</p>
-          <h1 className="mt-4 text-4xl font-bold tracking-tight sm:text-6xl">Hi, I&apos;m {site.shortName}.</h1>
-          <p className="mt-3 font-mono text-sm uppercase tracking-wider text-accent">{site.designation}</p>
-          <p className="mt-5 max-w-2xl text-lg text-muted-foreground sm:text-xl">{site.intro}</p>
+          <Reveal y={12}>
+            <p className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-3 py-1 text-xs font-medium text-muted-foreground">
+              <span aria-hidden className="h-2 w-2 rounded-full bg-emerald-500 motion-safe:animate-pulse" />
+              {site.availability}
+            </p>
+          </Reveal>
+          <Reveal delay={0.06} y={12}>
+            <p className="mt-5 font-mono text-sm text-accent">Hello, world.</p>
+          </Reveal>
+          <Reveal delay={0.12} y={12}>
+            <h1 className="mt-4 text-4xl font-bold tracking-tight sm:text-6xl">Hi, I&apos;m {site.shortName}.</h1>
+          </Reveal>
+          <Reveal delay={0.18} y={12}>
+            <p className="mt-3 font-mono text-sm uppercase tracking-wider text-accent">
+              <Typewriter phrases={heroRoles} />
+            </p>
+          </Reveal>
+          <Reveal delay={0.24} y={12}>
+            <p className="mt-5 max-w-2xl text-lg text-muted-foreground sm:text-xl">{site.intro}</p>
+          </Reveal>
 
+          <Reveal delay={0.3} y={12}>
           <div className="mt-8 flex flex-wrap items-center gap-3">
             <Link
               href="/#contact"
-              className="inline-flex items-center gap-2 rounded-md bg-accent px-5 py-3 text-sm font-medium text-accent-foreground transition-opacity hover:opacity-90"
+              className="group inline-flex items-center gap-2 rounded-md bg-accent px-5 py-3 text-sm font-medium text-accent-foreground transition-[opacity,transform] duration-300 ease-[var(--ease-out-expo)] hover:opacity-90 active:scale-[0.98] motion-reduce:transition-none"
             >
-              Let&apos;s talk <ArrowRight size={16} aria-hidden />
+              Let&apos;s talk{" "}
+              <ArrowRight
+                size={16}
+                aria-hidden
+                className="transition-transform duration-300 group-hover:translate-x-0.5 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0"
+              />
             </Link>
             <Link
               href="/#projects"
@@ -97,28 +118,33 @@ export default async function Home() {
               </a>
             )}
           </div>
+          </Reveal>
 
-          <SocialLinks className="mt-6" />
+          <Reveal delay={0.36} y={12}>
+            <SocialLinks className="mt-6" />
+          </Reveal>
         </div>
 
-        <Image
-          src={photos.portraitNew.src}
-          alt={photos.portraitNew.alt}
-          width={photos.portraitNew.width}
-          height={photos.portraitNew.height}
-          priority
-          sizes="(min-width: 768px) 288px, 224px"
-          className="h-56 w-56 justify-self-center object-contain md:h-72 md:w-72"
-        />
+        <Reveal delay={0.2} y={12} className="justify-self-center">
+          <Image
+            src={photos.portraitNew.src}
+            alt={photos.portraitNew.alt}
+            width={photos.portraitNew.width}
+            height={photos.portraitNew.height}
+            priority
+            sizes="(min-width: 768px) 288px, 224px"
+            className="h-56 w-56 object-contain md:h-72 md:w-72"
+          />
+        </Reveal>
       </section>
 
       <section aria-label="Highlights" className="border-y border-border bg-surface">
         <dl className="mx-auto grid max-w-5xl grid-cols-2 gap-6 px-4 py-8 sm:px-6 md:grid-cols-4">
-          {stats.map((s) => (
-            <div key={s.label} className="flex flex-col-reverse">
+          {stats.map((s, i) => (
+            <Reveal key={s.label} className="flex flex-col-reverse" delay={i * 0.07} y={10}>
               <dt className="mt-1 text-sm text-muted-foreground">{s.label}</dt>
               <dd className="text-2xl font-bold tracking-tight sm:text-3xl">{s.value}</dd>
-            </div>
+            </Reveal>
           ))}
         </dl>
       </section>
@@ -131,8 +157,8 @@ export default async function Home() {
         hrefLabel="All projects"
       >
         <div className="grid gap-4 md:grid-cols-3">
-          {featuredProjects.map((project) => (
-            <ProjectCard key={project.slug} project={project} />
+          {featuredProjects.map((project, i) => (
+            <ProjectCard key={project.slug} project={project} index={i} />
           ))}
         </div>
       </Section>
@@ -144,10 +170,11 @@ export default async function Home() {
         className="border-y border-border bg-surface"
       >
         <div className="grid gap-4 md:grid-cols-3">
-          {services.map((service) => {
+          {services.map((service, i) => {
             const Icon = serviceIcons[service.icon];
             return (
-              <Card key={service.title} className="flex h-full flex-col">
+              <Reveal key={service.title} className="h-full" delay={i * 0.07}>
+              <Card className="flex h-full flex-col">
                 <span className="flex h-11 w-11 items-center justify-center rounded-lg bg-accent/10 text-accent">
                   <Icon size={20} aria-hidden />
                 </span>
@@ -161,6 +188,7 @@ export default async function Home() {
                   ))}
                 </ul>
               </Card>
+              </Reveal>
             );
           })}
         </div>
@@ -168,9 +196,11 @@ export default async function Home() {
         <ol className="mt-8 grid gap-4 sm:grid-cols-3">
           {serviceProcess.map((step, i) => (
             <li key={step.step}>
-              <p className="font-mono text-sm text-accent">0{i + 1}</p>
-              <p className="mt-1 font-medium">{step.step}</p>
-              <p className="mt-1 text-sm text-muted-foreground">{step.body}</p>
+              <Reveal delay={i * 0.08} y={10}>
+                <p className="font-mono text-sm text-accent">0{i + 1}</p>
+                <p className="mt-1 font-medium">{step.step}</p>
+                <p className="mt-1 text-sm text-muted-foreground">{step.body}</p>
+              </Reveal>
             </li>
           ))}
         </ol>
@@ -178,9 +208,14 @@ export default async function Home() {
         <div className="mt-8 flex flex-wrap items-center gap-4">
           <Link
             href="/#contact"
-            className="inline-flex items-center gap-2 rounded-md bg-accent px-5 py-3 text-sm font-medium text-accent-foreground transition-opacity hover:opacity-90"
+            className="group inline-flex items-center gap-2 rounded-md bg-accent px-5 py-3 text-sm font-medium text-accent-foreground transition-[opacity,transform] duration-300 ease-[var(--ease-out-expo)] hover:opacity-90 active:scale-[0.98] motion-reduce:transition-none"
           >
-            Start a project <ArrowRight size={16} aria-hidden />
+            Start a project{" "}
+            <ArrowRight
+              size={16}
+              aria-hidden
+              className="transition-transform duration-300 group-hover:translate-x-0.5 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0"
+            />
           </Link>
           <a
             href={whatsappProjectHref}
@@ -201,8 +236,9 @@ export default async function Home() {
         hrefLabel="Full resume"
       >
         <div className="grid gap-4 md:grid-cols-2">
-          {resume.experience.filter((role) => role.featured).map((role) => (
-            <Card key={`${role.org}-${role.title}`} className="h-full">
+          {resume.experience.filter((role) => role.featured).map((role, i) => (
+            <Reveal key={`${role.org}-${role.title}`} className="h-full" delay={i * 0.07}>
+            <Card className="h-full">
               <div className="flex gap-3">
                 <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-muted text-accent">
                   <BriefcaseBusiness size={17} aria-hidden />
@@ -223,6 +259,7 @@ export default async function Home() {
                 ))}
               </ul>
             </Card>
+            </Reveal>
           ))}
         </div>
       </Section>
@@ -246,13 +283,15 @@ export default async function Home() {
           className="border-t border-border"
         >
           <div className="grid gap-4 md:grid-cols-2">
-            {testimonials.map((t) => (
-              <Card key={t.name} className="h-full">
+            {testimonials.map((t, i) => (
+              <Reveal key={t.name} className="h-full" delay={i * 0.07}>
+              <Card className="h-full">
                 <Quote size={18} aria-hidden className="text-accent" />
                 <blockquote className="mt-3 leading-relaxed text-muted-foreground">“{t.quote}”</blockquote>
                 <p className="mt-4 text-sm font-medium">{t.name}</p>
                 <p className="text-sm text-muted-foreground">{t.role}</p>
               </Card>
+              </Reveal>
             ))}
           </div>
         </Section>
@@ -267,6 +306,7 @@ export default async function Home() {
         className="border-t border-border"
       >
         <div className="grid gap-8 lg:grid-cols-[1.5fr_1fr]">
+          <Reveal>
           <div className="space-y-4 text-lg leading-relaxed text-muted-foreground">
             {aboutParagraphs.slice(0, 3).map((p, i) => (
               <p key={i} className={i === 0 ? "text-foreground" : undefined}>
@@ -275,37 +315,20 @@ export default async function Home() {
             ))}
             <p>{aboutParagraphs[aboutParagraphs.length - 1]}</p>
           </div>
+          </Reveal>
 
           <div className="space-y-4">
-            <Card>
-              <h3 className="font-mono text-xs uppercase tracking-wider text-accent">Quick facts</h3>
-              <dl className="mt-4 space-y-3 text-sm">
-                <div>
-                  <dt className="text-muted-foreground">Education</dt>
-                  <dd className="font-medium">BSc in CSE, University of Barishal (2024–2028)</dd>
-                </div>
-                <div>
-                  <dt className="text-muted-foreground">Focus</dt>
-                  <dd className="font-medium">MERN stack &amp; Next.js development</dd>
-                </div>
-                <div>
-                  <dt className="text-muted-foreground">Open to</dt>
-                  <dd className="font-medium">{site.openTo.join(" · ")}</dd>
-                </div>
-                <div>
-                  <dt className="text-muted-foreground">Working as</dt>
-                  <dd className="font-medium">Web Developer at BU RADIO · Web Developer Intern at TechWave</dd>
-                </div>
-              </dl>
-            </Card>
-            <Image
-              src={photos.friends.src}
-              alt={photos.friends.alt}
-              width={photos.friends.width}
-              height={photos.friends.height}
-              sizes="(min-width: 1024px) 360px, 100vw"
-              className="h-auto w-full rounded-xl border border-border"
-            />
+            <CodeCard />
+            <Reveal delay={0.16}>
+              <Image
+                src={photos.friends.src}
+                alt={photos.friends.alt}
+                width={photos.friends.width}
+                height={photos.friends.height}
+                sizes="(min-width: 1024px) 360px, 100vw"
+                className="h-auto w-full rounded-xl border border-border"
+              />
+            </Reveal>
           </div>
         </div>
       </Section>
@@ -319,11 +342,12 @@ export default async function Home() {
       >
         {latestPosts.length > 0 ? (
           <div className="space-y-4">
-            {latestPosts.map((post) => (
-              <PostCard key={post.slug} post={post} />
+            {latestPosts.map((post, i) => (
+              <PostCard key={post.slug} post={post} index={i} />
             ))}
           </div>
         ) : (
+          <Reveal>
           <Card>
             <p className="text-sm text-muted-foreground">New posts are on the way. Meanwhile, find me on Medium.</p>
             <a
@@ -335,6 +359,7 @@ export default async function Home() {
               Read on Medium
             </a>
           </Card>
+          </Reveal>
         )}
       </Section>
 
@@ -347,19 +372,23 @@ export default async function Home() {
         className="border-t border-border"
       >
         <div className="grid items-center gap-8 md:grid-cols-2">
-          <Image
-            src={photos.runTeam.src}
-            alt={photos.runTeam.alt}
-            width={photos.runTeam.width}
-            height={photos.runTeam.height}
-            sizes="(min-width: 768px) 480px, 100vw"
-            className="h-auto w-full rounded-xl border border-border"
-          />
+          <Reveal>
+            <Image
+              src={photos.runTeam.src}
+              alt={photos.runTeam.alt}
+              width={photos.runTeam.width}
+              height={photos.runTeam.height}
+              sizes="(min-width: 768px) 480px, 100vw"
+              className="h-auto w-full rounded-xl border border-border"
+            />
+          </Reveal>
           <ul className="space-y-4 text-sm">
-            {beyond.map((item) => (
+            {beyond.map((item, i) => (
               <li key={item.title}>
-                <p className="font-mono text-xs text-accent">{item.when}</p>
-                <p className="mt-1 font-semibold">{item.title}</p>
+                <Reveal delay={i * 0.07} y={10}>
+                  <p className="font-mono text-xs text-accent">{item.when}</p>
+                  <p className="mt-1 font-semibold">{item.title}</p>
+                </Reveal>
               </li>
             ))}
           </ul>
@@ -373,19 +402,21 @@ export default async function Home() {
         className="border-t border-border"
       >
         <div className="grid gap-8 lg:grid-cols-[1fr_1.15fr]">
-          <div>
-            <ContactDetails />
-            <h3 className="mt-8 font-mono text-xs uppercase tracking-wider text-accent">Find me online</h3>
-            <SocialLinks withLabels className="mt-3" />
-          </div>
+          <Reveal>
+            <div>
+              <ContactDetails />
+              <h3 className="mt-8 font-mono text-xs uppercase tracking-wider text-accent">Find me online</h3>
+              <SocialLinks withLabels className="mt-3" />
+            </div>
+          </Reveal>
 
-          <div className="rounded-xl border border-border bg-card p-5 sm:p-6">
+          <Reveal delay={0.1} className="rounded-xl border border-border bg-card p-5 sm:p-6">
             <h3 className="font-semibold">Send a message</h3>
             <p className="mt-1 text-sm text-muted-foreground">Tell me what you have in mind and I will get back to you.</p>
             <div className="mt-5">
               <ContactForm formId={process.env.NEXT_PUBLIC_FORMSPREE_ID || "mdeaqvdp"} />
             </div>
-          </div>
+          </Reveal>
         </div>
       </Section>
     </>

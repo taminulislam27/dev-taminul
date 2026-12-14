@@ -29,6 +29,9 @@ export const site = {
   availability: "Available for internships & new projects",
 } as const;
 
+/** Hero typewriter rotation. First entry must stay site.designation (SSR/no-JS fallback). */
+export const heroRoles = [site.designation, "Next.js Developer", "Competitive Programmer", "Coding Instructor"] as const;
+
 // The navbar points at sections on the home page, in page order. Other pages are linked from the footer.
 export const nav = [
   { label: "Projects", href: "/#projects" },

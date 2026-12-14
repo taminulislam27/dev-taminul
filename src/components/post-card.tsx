@@ -2,12 +2,14 @@ import Link from "next/link";
 import Image from "next/image";
 import { formatDate, type PostMeta } from "@/lib/posts";
 import { Tag } from "./section";
+import { Reveal } from "./reveal";
 
-export function PostCard({ post }: { post: PostMeta }) {
+export function PostCard({ post, index = 0 }: { post: PostMeta; index?: number }) {
   const date = formatDate(post.date);
 
   return (
-    <article className="group relative rounded-xl border border-border bg-card p-5 transition-colors hover:border-accent/60">
+    <Reveal delay={Math.min(index, 5) * 0.07}>
+    <article className="group relative rounded-xl border border-border bg-card p-5 transition-[border-color,transform] duration-300 ease-[var(--ease-out-expo)] hover:-translate-y-0.5 hover:border-accent/60 motion-reduce:hover:translate-y-0">
       <div className="flex gap-4">
         {post.cover && (
           <div className="relative hidden h-24 w-24 shrink-0 overflow-hidden rounded-lg border border-border sm:block">
@@ -44,5 +46,6 @@ export function PostCard({ post }: { post: PostMeta }) {
         </div>
       </div>
     </article>
+    </Reveal>
   );
 }
