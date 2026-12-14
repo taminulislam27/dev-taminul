@@ -5,11 +5,12 @@
 
 /* Design tokens. Change these to restyle the whole site. */
 :root {
-  --background: #fafafa;
+  --background: #fbfcfd;
   --foreground: #0f172a;
-  --muted: #f1f5f9;
+  --muted: #eef3f8;
+  --surface: #eef3f8;
   --muted-foreground: #475569;
-  --border: #e2e8f0;
+  --border: #d9e3ee;
   --card: #ffffff;
   /* Darker sky blue: 5.7:1 on the light background, which passes WCAG AA for normal text (#0284c7 was 3.9:1). */
   --accent: #0369a1;
@@ -26,9 +27,10 @@
   --background: #0b1020;
   --foreground: #e6edf7;
   --muted: #121a30;
+  --surface: #0e1628;
   --muted-foreground: #9aa8c2;
-  --border: #1f2a44;
-  --card: #0f172b;
+  --border: #273963;
+  --card: #101a30;
   --accent: #38bdf8;
   --accent-foreground: #04101c;
   --tok-keyword: #c4b5fd;
@@ -42,6 +44,7 @@
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-muted: var(--muted);
+  --color-surface: var(--surface);
   --color-muted-foreground: var(--muted-foreground);
   --color-border: var(--border);
   --color-card: var(--card);
@@ -61,6 +64,14 @@ body {
   color: var(--foreground);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
+}
+
+/* Soft accent glow behind the hero. Uses the current accent token, so it
+   follows the light/dark themes automatically. */
+.hero-glow {
+  background:
+    radial-gradient(38rem 22rem at 18% -6%, color-mix(in oklab, var(--accent) 13%, transparent), transparent 65%),
+    radial-gradient(30rem 20rem at 88% 8%, color-mix(in oklab, var(--accent) 9%, transparent), transparent 65%);
 }
 
 /* Code highlighting (rehype-highlight / highlight.js class names) */

@@ -6,8 +6,8 @@ export type ExperienceItem = {
   period: string;
   /** e.g. "Part-time · Hybrid". Optional; leave out when not stated. */
   type?: string;
-  /** True hides this role on the home page Experience section (it still shows on /resume). */
-  hideOnHome?: boolean;
+  /** True shows this role in the home page Experience section. /resume always shows every role. */
+  featured?: boolean;
   points: string[];
 };
 
@@ -33,6 +33,7 @@ export const resume = {
       org: "BU RADIO, University of Barishal",
       period: "Dec 2026 – Present",
       type: "Part-time · Hybrid",
+      featured: true,
       points: [
         "Developing and maintaining BU RADIO's web presence with the MERN stack and responsive design, strengthening the digital home of Barishal University's first student-run campus radio.",
         "Supporting its mission to connect the BU community through student success stories, interviews, cultural programmes and university activities.",
@@ -44,6 +45,7 @@ export const resume = {
       org: "TechWave Developers",
       period: "Nov 2026 – Jan 2027",
       type: "Internship · Remote",
+      featured: true,
       points: [
         "Building and supporting web development tasks, projects and hands-on assignments as part of the TechWave Developers internship programme.",
         "Completing assigned work to team guidelines and delivery standards, with regular technical training and mentorship.",
@@ -54,6 +56,7 @@ export const resume = {
       org: "Kishor Coder",
       period: "Nov 2026 – Present",
       type: "Part-time · Remote",
+      featured: true,
       points: [
         "Leading a team of 5–7 junior coding instructors, assigning module design, curriculum design and lecture production.",
         "Reviewing the team's work, giving feedback to improve content quality, and hosting planning meetings.",
@@ -65,6 +68,7 @@ export const resume = {
       org: "Kishor Coder",
       period: "Jul 2026 – Nov 2026",
       type: "Internship",
+      featured: true,
       points: [
         "Taught programming and problem-solving to school and college students in live online classes.",
         "Designed curriculum and lecture slides, and recorded lectures using OBS Studio and Camtasia.",
@@ -76,7 +80,6 @@ export const resume = {
       title: "ICT & Mathematics Teacher",
       org: "DS Academy",
       period: "Jan 2024 – Present",
-      hideOnHome: true,
       points: [
         "Teach ICT and Mathematics to students of various academic levels.",
         "Develop structured lesson plans and study materials.",

@@ -30,7 +30,7 @@ export function Navbar() {
     !href.includes("#") && (pathname === href || pathname.startsWith(`${href}/`));
 
   return (
-    <header className="sticky top-0 z-40 border-b border-border bg-background/80 backdrop-blur">
+    <header id="top" className="sticky top-0 z-40 border-b border-border bg-background/80 backdrop-blur">
       <div className="mx-auto flex h-16 max-w-5xl items-center justify-between px-4 sm:px-6">
         <Link href="/" className="font-semibold tracking-tight" onClick={() => setOpen(false)}>
           {site.shortName}
@@ -54,9 +54,15 @@ export function Navbar() {
           <Link
             href="/resume"
             aria-current={isActive("/resume") ? "page" : undefined}
-            className="ml-2 rounded-md bg-accent px-3 py-2 text-sm font-medium text-accent-foreground transition-opacity hover:opacity-90"
+            className="ml-2 rounded-md px-3 py-2 text-sm text-muted-foreground transition-colors hover:text-foreground"
           >
             Resume
+          </Link>
+          <Link
+            href="/#contact"
+            className="ml-1 rounded-md bg-accent px-3 py-2 text-sm font-medium text-accent-foreground transition-opacity hover:opacity-90"
+          >
+            Hire me
           </Link>
         </nav>
 
@@ -98,9 +104,18 @@ export function Navbar() {
                 href="/resume"
                 onClick={() => setOpen(false)}
                 aria-current={isActive("/resume") ? "page" : undefined}
-                className="mt-2 block rounded-md bg-accent px-2 py-3 text-sm font-medium text-accent-foreground"
+                className="block rounded-md px-2 py-3 text-sm text-muted-foreground"
               >
                 Resume
+              </Link>
+            </li>
+            <li>
+              <Link
+                href="/#contact"
+                onClick={() => setOpen(false)}
+                className="mt-2 block rounded-md bg-accent px-2 py-3 text-sm font-medium text-accent-foreground"
+              >
+                Hire me
               </Link>
             </li>
           </ul>

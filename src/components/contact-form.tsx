@@ -5,12 +5,15 @@ import { z } from "zod";
 import { site } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
-const topics = ["Internship", "Mentoring", "Collaboration", "Something else"] as const;
+const topics = ["Internship", "New project", "Mentoring", "Collaboration", "Something else"] as const;
 
 const schema = z.object({
   name: z.string().trim().min(2, "Please enter your name."),
   email: z.string().trim().email("Please enter a valid email address."),
   topic: z.enum(topics),
+  // Optional client details; empty is fine for internships and mentoring.
+  budget: z.string().trim().max(80, "Please keep this short.").optional().or(z.literal("")),
+  timeline: z.string().trim().max(80, "Please keep this short.").optional().or(z.literal("")),
   message: z
     .string()
     .trim()
@@ -43,6 +46,8 @@ export function ContactForm({ formId }: { formId?: string }) {
       name: data.get("name"),
       email: data.get("email"),
       topic: data.get("topic"),
+      budget: String(data.get("budget") ?? ""),
+      timeline: String(data.get("timeline") ?? ""),
       message: data.get("message"),
     });
 
@@ -64,8 +69,9 @@ export function ContactForm({ formId }: { formId?: string }) {
 
     // 3. Fallback: If no formId is passed, open mailto link
     if (!formId) {
-      const { name, email, topic, message } = parsed.data;
-      const body = `${message}\n\n— ${name} (${email})`;
+      const { name, email, topic, budget, timeline, message } = parsed.data;
+      const extra = [budget && `Budget: ${budget}`, timeline && `Timeline: ${timeline}`].filter(Boolean).join("\n");
+      const body = `${message}${extra ? `\n\n${extra}` : ""}\n\n— ${name} (${email})`;
       window.location.href = `mailto:${site.email}?subject=${encodeURIComponent(`[${topic}] from ${name}`)}&body=${encodeURIComponent(body)}`;
       setStatus("mailto");
       return;
@@ -84,6 +90,8 @@ export function ContactForm({ formId }: { formId?: string }) {
           name: parsed.data.name,
           email: parsed.data.email,
           topic: parsed.data.topic,
+          ...(parsed.data.budget ? { budget: parsed.data.budget } : {}),
+          ...(parsed.data.timeline ? { timeline: parsed.data.timeline } : {}),
           message: parsed.data.message,
           _subject: `[${parsed.data.topic}] message from ${parsed.data.name} via your website`,
         }),
@@ -147,6 +155,30 @@ export function ContactForm({ formId }: { formId?: string }) {
           ))}
         </select>
         {fieldError("topic")}
+      </div>
+
+      <div className="grid gap-5 sm:grid-cols-2">
+        <div>
+          <label htmlFor="budget" className="text-sm font-medium">
+            Budget <span className="font-normal text-muted-foreground">(optional)</span>
+          </label>
+          <input id="budget" name="budget" type="text" placeholder="To be discussed" className={inputClass} {...aria("budget")} />
+          {fieldError("budget")}
+        </div>
+        <div>
+          <label htmlFor="timeline" className="text-sm font-medium">
+            Timeline <span className="font-normal text-muted-foreground">(optional)</span>
+          </label>
+          <input
+            id="timeline"
+            name="timeline"
+            type="text"
+            placeholder="When do you need it by?"
+            className={inputClass}
+            {...aria("timeline")}
+          />
+          {fieldError("timeline")}
+        </div>
       </div>
 
       <div>

@@ -25,16 +25,17 @@ export const site = {
   intro:
     "I'm a full-stack developer (MERN + Next.js) and CSE student at the University of Barishal. I build web apps, solve algorithmic problems in C/C++, and teach others to code.",
   openTo: ["Internships", "Mentoring", "Collaboration"],
+  /** Shown as the availability badge in the hero. Edit here when your status changes. */
+  availability: "Available for internships & new projects",
 } as const;
 
-// The navbar points at sections on the home page. Other pages are linked from the footer.
+// The navbar points at sections on the home page, in page order. Other pages are linked from the footer.
 export const nav = [
-  { label: "About", href: "/#about" },
-  { label: "Skills", href: "/#skills" },
-  { label: "Education", href: "/#education" },
-  { label: "Experience", href: "/#experience" },
   { label: "Projects", href: "/#projects" },
-  { label: "Contact", href: "/#contact" },
+  { label: "Services", href: "/#services" },
+  { label: "Experience", href: "/#experience" },
+  { label: "Skills", href: "/#skills" },
+  { label: "About", href: "/#about" },
 ] as const;
 
 export const socials = [
@@ -48,23 +49,24 @@ export const socials = [
 ] as const;
 
 export const stats = [
-  { value: "1,000+", label: "problems solved" },
-  { value: "120 days", label: "longest GitHub streak" },
-  { value: "3 roles", label: "teaching or leading now" },
+  { value: "1,000+", label: "problems solved (Codeforces, CodeChef, LeetCode)" },
+  { value: "5–7", label: "junior instructors led at Kishor Coder" },
+  { value: "1,000+", label: "learners in the Kishor Coder community" },
   { value: "2025", label: "Best Performer, Phitronista'25" },
 ] as const;
 
+// Newest first. Keep in sync with resume.ts experience.
 export const timeline = [
-  { period: "Aug 2024 – Aug 2028", role: "BSc in CSE", org: "University of Barishal", status: "Ongoing" },
-  { period: "Jan 2024 – Present", role: "ICT & Mathematics Teacher", org: "DS Academy", status: "Ongoing" },
   { period: "Dec 2026 – Present", role: "Web Developer", org: "BU RADIO, University of Barishal", status: "Ongoing" },
   { period: "Nov 2026 – Jan 2027", role: "Web Developer Intern", org: "TechWave Developers", status: "Ongoing" },
   { period: "Nov 2026 – Present", role: "Instructor Superior", org: "Kishor Coder", status: "Ongoing" },
   { period: "Jul 2026 – Nov 2026", role: "Jr. Coding Instructor", org: "Kishor Coder", status: "Ended" },
-  { period: "Nov 2025 – Present", role: "Joint R&D Secretary", org: "Barishal University IT Society (BUITS)", status: "Ongoing" },
   { period: "Jan 2026 – Aug 2026", role: "Associate IT Executive", org: "Barishal University Science Club (BUSC)", status: "Ended" },
+  { period: "Nov 2025 – Present", role: "Joint R&D Secretary", org: "Barishal University IT Society (BUITS)", status: "Ongoing" },
   { period: "Jul 2025 – Dec 2025", role: "Campus Ambassador", org: "Phitron", status: "Ended" },
   { period: "Jul 2025 – Dec 2025", role: "Campus Ambassador", org: "Shohoj Coding", status: "Ended" },
+  { period: "Aug 2024 – Aug 2028", role: "BSc in CSE", org: "University of Barishal", status: "Ongoing" },
+  { period: "Jan 2024 – Present", role: "ICT & Mathematics Teacher", org: "DS Academy", status: "Ongoing" },
 ] as const;
 
 export const aboutParagraphs = [
@@ -78,14 +80,14 @@ export const aboutParagraphs = [
 export const contactCards = [
   {
     title: "Internships",
-    body: "Frontend or full-stack roles, and also DSA-heavy roles.",
+    body: "MERN and Next.js developer internships, remote or in Bangladesh.",
+  },
+  {
+    title: "New projects",
+    body: "MERN web apps, dashboards and APIs for clients — tell me what you're building.",
   },
   {
     title: "Mentoring",
     body: "Coding, DSA and contest prep for beginners.",
-  },
-  {
-    title: "Collaboration",
-    body: "Open-source, student projects and hackathons.",
   },
 ] as const;

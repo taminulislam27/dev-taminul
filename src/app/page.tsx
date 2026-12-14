@@ -1,10 +1,21 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, BriefcaseBusiness, Download, GraduationCap } from "lucide-react";
+import {
+  ArrowRight,
+  AppWindow,
+  BriefcaseBusiness,
+  Download,
+  Globe,
+  MessageCircle,
+  Quote,
+  Server,
+} from "lucide-react";
 import { aboutParagraphs, site, socials, stats } from "@/lib/site";
 import { featuredProjects } from "@/lib/projects";
 import { resume } from "@/lib/resume";
-import { Card, Section } from "@/components/section";
+import { services, serviceProcess } from "@/lib/services";
+import { testimonials } from "@/lib/testimonials";
+import { Card, Section, Tag } from "@/components/section";
 import { ProjectCard } from "@/components/project-card";
 import { PostCard } from "@/components/post-card";
 import { JsonLd } from "@/components/json-ld";
@@ -24,8 +35,14 @@ const beyond = [
 
 const medium = socials.find((s) => s.label === "Medium")!;
 
+const serviceIcons = { app: AppWindow, api: Server, site: Globe } as const;
+
+const whatsappProjectHref = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(
+  "Hi Taminul, I found your website and want to discuss a project.",
+)}`;
+
 // Structured data for search engines. Only profile links known to be correct are listed here.
-const verifiedProfiles = ["GitHub", "Medium", "X"];
+const verifiedProfiles = ["GitHub", "Medium", "X", "CodeChef"];
 const personJsonLd = {
   "@context": "https://schema.org",
   "@type": "Person",
@@ -46,46 +63,42 @@ export default async function Home() {
     <>
       <JsonLd data={personJsonLd} />
 
-      <section className="mx-auto grid max-w-5xl items-center gap-10 px-4 pb-16 pt-16 sm:px-6 sm:pt-24 md:grid-cols-[1fr_auto]">
+      <section className="hero-glow mx-auto grid max-w-5xl items-center gap-10 px-4 pb-16 pt-16 sm:px-6 sm:pt-24 md:grid-cols-[1fr_auto]">
         <div>
-          <p className="font-mono text-sm text-accent">Hello, world.</p>
+          <p className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-3 py-1 text-xs font-medium text-muted-foreground">
+            <span aria-hidden className="h-2 w-2 rounded-full bg-emerald-500 motion-safe:animate-pulse" />
+            {site.availability}
+          </p>
+          <p className="mt-5 font-mono text-sm text-accent">Hello, world.</p>
           <h1 className="mt-4 text-4xl font-bold tracking-tight sm:text-6xl">Hi, I&apos;m {site.shortName}.</h1>
           <p className="mt-3 font-mono text-sm uppercase tracking-wider text-accent">{site.designation}</p>
           <p className="mt-5 max-w-2xl text-lg text-muted-foreground sm:text-xl">{site.intro}</p>
 
           <div className="mt-8 flex flex-wrap items-center gap-3">
-            {resume.pdf ? (
+            <Link
+              href="/#contact"
+              className="inline-flex items-center gap-2 rounded-md bg-accent px-5 py-3 text-sm font-medium text-accent-foreground transition-opacity hover:opacity-90"
+            >
+              Let&apos;s talk <ArrowRight size={16} aria-hidden />
+            </Link>
+            <Link
+              href="/#projects"
+              className="inline-flex items-center gap-2 rounded-md border border-border px-5 py-3 text-sm font-medium transition-colors hover:bg-muted"
+            >
+              View projects
+            </Link>
+            {resume.pdf && (
               <a
                 href={resume.pdf}
                 download
-                className="inline-flex items-center gap-2 rounded-md bg-accent px-5 py-3 text-sm font-medium text-accent-foreground transition-opacity hover:opacity-90"
+                className="inline-flex items-center gap-2 rounded-md px-3 py-3 text-sm text-accent underline-offset-4 hover:underline"
               >
                 <Download size={16} aria-hidden /> Download resume
               </a>
-            ) : (
-              <Link
-                href="/resume"
-                className="inline-flex items-center gap-2 rounded-md bg-accent px-5 py-3 text-sm font-medium text-accent-foreground transition-opacity hover:opacity-90"
-              >
-                View resume
-              </Link>
             )}
-            <Link
-              href="/projects"
-              className="inline-flex items-center gap-2 rounded-md border border-border px-5 py-3 text-sm font-medium transition-colors hover:bg-muted"
-            >
-              Explore projects <ArrowRight size={16} aria-hidden />
-            </Link>
-            <Link href="/resume" className="text-sm text-accent underline-offset-4 hover:underline">
-              View resume page
-            </Link>
           </div>
 
           <SocialLinks className="mt-6" />
-
-          <p className="mt-6 text-sm text-muted-foreground">
-            Open to {site.openTo.map((t) => t.toLowerCase()).join(" · ")}
-          </p>
         </div>
 
         <Image
@@ -99,7 +112,7 @@ export default async function Home() {
         />
       </section>
 
-      <section aria-label="Highlights" className="border-y border-border bg-muted/40">
+      <section aria-label="Highlights" className="border-y border-border bg-surface">
         <dl className="mx-auto grid max-w-5xl grid-cols-2 gap-6 px-4 py-8 sm:px-6 md:grid-cols-4">
           {stats.map((s) => (
             <div key={s.label} className="flex flex-col-reverse">
@@ -111,11 +124,147 @@ export default async function Home() {
       </section>
 
       <Section
+        id="projects"
+        title="Projects"
+        subtitle="Full-stack booking platforms and web apps, built to solve real problems."
+        href="/projects"
+        hrefLabel="All projects"
+      >
+        <div className="grid gap-4 md:grid-cols-3">
+          {featuredProjects.map((project) => (
+            <ProjectCard key={project.slug} project={project} />
+          ))}
+        </div>
+      </Section>
+
+      <Section
+        id="services"
+        title="What I can build for you"
+        subtitle="Web apps, APIs and sites for clients, teams and students — tell me what you're building."
+        className="border-y border-border bg-surface"
+      >
+        <div className="grid gap-4 md:grid-cols-3">
+          {services.map((service) => {
+            const Icon = serviceIcons[service.icon];
+            return (
+              <Card key={service.title} className="flex h-full flex-col">
+                <span className="flex h-11 w-11 items-center justify-center rounded-lg bg-accent/10 text-accent">
+                  <Icon size={20} aria-hidden />
+                </span>
+                <h3 className="mt-4 font-semibold">{service.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{service.body}</p>
+                <ul className="mt-4 flex flex-wrap gap-2" aria-label="Technologies">
+                  {service.tags.map((t) => (
+                    <li key={t}>
+                      <Tag>{t}</Tag>
+                    </li>
+                  ))}
+                </ul>
+              </Card>
+            );
+          })}
+        </div>
+
+        <ol className="mt-8 grid gap-4 sm:grid-cols-3">
+          {serviceProcess.map((step, i) => (
+            <li key={step.step}>
+              <p className="font-mono text-sm text-accent">0{i + 1}</p>
+              <p className="mt-1 font-medium">{step.step}</p>
+              <p className="mt-1 text-sm text-muted-foreground">{step.body}</p>
+            </li>
+          ))}
+        </ol>
+
+        <div className="mt-8 flex flex-wrap items-center gap-4">
+          <Link
+            href="/#contact"
+            className="inline-flex items-center gap-2 rounded-md bg-accent px-5 py-3 text-sm font-medium text-accent-foreground transition-opacity hover:opacity-90"
+          >
+            Start a project <ArrowRight size={16} aria-hidden />
+          </Link>
+          <a
+            href={whatsappProjectHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 text-sm text-accent underline-offset-4 hover:underline"
+          >
+            <MessageCircle size={16} aria-hidden /> Or message me on WhatsApp
+          </a>
+        </div>
+      </Section>
+
+      <Section
+        id="experience"
+        title="Experience"
+        subtitle="Current web development, internship and teaching-lead roles."
+        href="/resume"
+        hrefLabel="Full resume"
+      >
+        <div className="grid gap-4 md:grid-cols-2">
+          {resume.experience.filter((role) => role.featured).map((role) => (
+            <Card key={`${role.org}-${role.title}`} className="h-full">
+              <div className="flex gap-3">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-muted text-accent">
+                  <BriefcaseBusiness size={17} aria-hidden />
+                </span>
+                <div>
+                  <p className="font-mono text-xs text-accent">
+                    {role.period}
+                    {role.type ? ` · ${role.type}` : ""}
+                  </p>
+                  <h3 className="mt-1 font-semibold">
+                    {role.title} <span className="font-normal text-muted-foreground">· {role.org}</span>
+                  </h3>
+                </div>
+              </div>
+              <ul className="mt-4 list-disc space-y-1 pl-5 text-sm text-muted-foreground">
+                {role.points.map((point) => (
+                  <li key={point}>{point}</li>
+                ))}
+              </ul>
+            </Card>
+          ))}
+        </div>
+      </Section>
+
+      <Section
+        id="skills"
+        title="Skills"
+        subtitle="The tools I reach for when I build, grouped by how I use them."
+        href="/resume"
+        hrefLabel="See them in my resume"
+        className="border-t border-border"
+      >
+        <SkillsGrid />
+      </Section>
+
+      {testimonials.length > 0 && (
+        <Section
+          id="testimonials"
+          title="Kind words"
+          subtitle="What people I've worked with say."
+          className="border-t border-border"
+        >
+          <div className="grid gap-4 md:grid-cols-2">
+            {testimonials.map((t) => (
+              <Card key={t.name} className="h-full">
+                <Quote size={18} aria-hidden className="text-accent" />
+                <blockquote className="mt-3 leading-relaxed text-muted-foreground">“{t.quote}”</blockquote>
+                <p className="mt-4 text-sm font-medium">{t.name}</p>
+                <p className="text-sm text-muted-foreground">{t.role}</p>
+              </Card>
+            ))}
+          </div>
+        </Section>
+      )}
+
+      <Section
         id="about"
         title="About me"
-        subtitle="A CSE student who builds full-stack web apps, solves algorithmic problems and teaches others to code."
+        subtitle="A CSE student becoming a MERN developer — full-stack apps, competitive programming and teaching."
         href="/about"
         hrefLabel="Read the full story"
+        className="border-t border-border"
       >
         <div className="grid gap-8 lg:grid-cols-[1.5fr_1fr]">
           <div className="space-y-4 text-lg leading-relaxed text-muted-foreground">
@@ -132,8 +281,8 @@ export default async function Home() {
               <h3 className="font-mono text-xs uppercase tracking-wider text-accent">Quick facts</h3>
               <dl className="mt-4 space-y-3 text-sm">
                 <div>
-                  <dt className="text-muted-foreground">Studying</dt>
-                  <dd className="font-medium">BSc in CSE, University of Barishal</dd>
+                  <dt className="text-muted-foreground">Education</dt>
+                  <dd className="font-medium">BSc in CSE, University of Barishal (2024–2028)</dd>
                 </div>
                 <div>
                   <dt className="text-muted-foreground">Focus</dt>
@@ -158,117 +307,6 @@ export default async function Home() {
               className="h-auto w-full rounded-xl border border-border"
             />
           </div>
-        </div>
-      </Section>
-
-      <Section
-        id="skills"
-        title="Skills"
-        subtitle="The tools I reach for when I build, grouped by how I use them."
-        href="/resume"
-        hrefLabel="See them in my resume"
-        className="border-t border-border"
-      >
-        <SkillsGrid />
-      </Section>
-
-      <Section
-        id="education"
-        title="Education"
-        subtitle="Where I am learning the foundations behind the code I write."
-        className="border-t border-border"
-      >
-        {resume.education.map((education) => (
-          <Card key={education.title} className="flex flex-col gap-4 sm:flex-row sm:items-start">
-            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-accent/10 text-accent">
-              <GraduationCap size={21} aria-hidden />
-            </span>
-            <div className="flex-1">
-              <div className="flex flex-wrap items-center gap-2">
-                <h3 className="text-lg font-semibold">{education.title}</h3>
-                <span className="rounded-md border border-border bg-muted px-2 py-0.5 font-mono text-xs text-muted-foreground">
-                  {education.status}
-                </span>
-              </div>
-              <p className="mt-1 text-muted-foreground">{education.org}</p>
-              <p className="mt-1 font-mono text-xs text-muted-foreground">{education.period}</p>
-            </div>
-          </Card>
-        ))}
-      </Section>
-
-      <Section
-        id="experience"
-        title="Experience"
-        subtitle="Teaching, community work and technical roles I have taken on alongside my studies."
-        href="/resume"
-        hrefLabel="Full resume"
-        className="border-t border-border"
-      >
-        <div className="grid gap-4 md:grid-cols-2">
-          {resume.experience.filter((role) => !role.hideOnHome).map((role) => (
-            <Card key={`${role.org}-${role.title}`} className="h-full">
-              <div className="flex gap-3">
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-muted text-accent">
-                  <BriefcaseBusiness size={17} aria-hidden />
-                </span>
-                <div>
-                  <p className="font-mono text-xs text-accent">{role.period}</p>
-                  <h3 className="mt-1 font-semibold">
-                    {role.title} <span className="font-normal text-muted-foreground">· {role.org}</span>
-                  </h3>
-                </div>
-              </div>
-              <ul className="mt-4 list-disc space-y-1 pl-5 text-sm text-muted-foreground">
-                {role.points.map((point) => (
-                  <li key={point}>{point}</li>
-                ))}
-              </ul>
-            </Card>
-          ))}
-        </div>
-      </Section>
-
-      <Section
-        id="projects"
-        title="Projects"
-        subtitle="Full-stack booking platforms and web apps, built to solve real problems."
-        href="/projects"
-        hrefLabel="All projects"
-        className="border-t border-border"
-      >
-        <div className="grid gap-4 md:grid-cols-3">
-          {featuredProjects.map((project) => (
-            <ProjectCard key={project.slug} project={project} />
-          ))}
-        </div>
-      </Section>
-
-      <Section
-        id="activities"
-        title="Beyond the code"
-        subtitle="Organizing, representing my university and showing up."
-        href="/activities"
-        hrefLabel="Activities and awards"
-        className="border-t border-border"
-      >
-        <div className="grid items-center gap-8 md:grid-cols-2">
-          <Image
-            src={photos.runTeam.src}
-            alt={photos.runTeam.alt}
-            width={photos.runTeam.width}
-            height={photos.runTeam.height}
-            sizes="(min-width: 768px) 480px, 100vw"
-            className="h-auto w-full rounded-xl border border-border"
-          />
-          <ul className="space-y-4 text-sm">
-            {beyond.map((item) => (
-              <li key={item.title}>
-                <p className="font-mono text-xs text-accent">{item.when}</p>
-                <p className="mt-1 font-semibold">{item.title}</p>
-              </li>
-            ))}
-          </ul>
         </div>
       </Section>
 
@@ -298,6 +336,34 @@ export default async function Home() {
             </a>
           </Card>
         )}
+      </Section>
+
+      <Section
+        id="activities"
+        title="Beyond the code"
+        subtitle="Organizing, representing my university and showing up."
+        href="/activities"
+        hrefLabel="Activities and awards"
+        className="border-t border-border"
+      >
+        <div className="grid items-center gap-8 md:grid-cols-2">
+          <Image
+            src={photos.runTeam.src}
+            alt={photos.runTeam.alt}
+            width={photos.runTeam.width}
+            height={photos.runTeam.height}
+            sizes="(min-width: 768px) 480px, 100vw"
+            className="h-auto w-full rounded-xl border border-border"
+          />
+          <ul className="space-y-4 text-sm">
+            {beyond.map((item) => (
+              <li key={item.title}>
+                <p className="font-mono text-xs text-accent">{item.when}</p>
+                <p className="mt-1 font-semibold">{item.title}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
       </Section>
 
       <Section

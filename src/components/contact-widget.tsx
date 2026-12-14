@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { ArrowUpRight, MessageCircle, MessageSquare, X } from "lucide-react";
+import { ArrowUpRight, Mail, MessageCircle, MessageSquare, X } from "lucide-react";
 import { site } from "@/lib/site";
 
 const whatsappHref = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(
@@ -54,7 +54,7 @@ export function ContactWidget() {
             </span>
             <div className="min-w-0 flex-1">
               <p className="text-lg font-bold leading-tight">Let&apos;s connect!</p>
-              <p className="mt-1 text-sm text-muted-foreground">Have a question or want to connect?</p>
+              <p className="mt-1 text-sm text-muted-foreground">Internships, new projects or questions — pick a channel.</p>
             </div>
             <button
               type="button"
@@ -73,6 +73,21 @@ export function ContactWidget() {
             <li>
               <a
                 ref={firstLinkRef}
+                href={`mailto:${site.email}`}
+                className="flex items-center gap-4 rounded-2xl p-3 transition-colors hover:bg-muted"
+              >
+                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-accent/15 text-accent">
+                  <Mail size={20} aria-hidden />
+                </span>
+                <span className="min-w-0 flex-1">
+                  <span className="block font-semibold">Email me</span>
+                  <span className="block text-sm text-muted-foreground">Best for project briefs and opportunities</span>
+                </span>
+                <ArrowUpRight size={16} className="shrink-0 text-accent" aria-hidden />
+              </a>
+            </li>
+            <li>
+              <a
                 href={whatsappHref}
                 target="_blank"
                 rel="noopener noreferrer"

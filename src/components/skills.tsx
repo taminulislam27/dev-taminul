@@ -1,11 +1,13 @@
 import type { LucideIcon } from "lucide-react";
-import { Braces, Layers, Sparkles, Wrench } from "lucide-react";
+import { Braces, Database, Layers, Sparkles, Wrench } from "lucide-react";
 import { resume } from "@/lib/resume";
 import { Card, Tag } from "./section";
 
+// Keys must match the group names in resume.ts skills.
 const icons: Record<string, LucideIcon> = {
   Languages: Braces,
-  Frameworks: Layers,
+  "Frameworks & Libraries": Layers,
+  "Database & Auth": Database,
   Tools: Wrench,
   Strengths: Sparkles,
 };

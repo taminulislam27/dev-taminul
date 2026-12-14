@@ -41,7 +41,11 @@ export function Section({
 }
 
 export function Card({ className, children }: { className?: string; children: React.ReactNode }) {
-  return <div className={cn("rounded-xl border border-border bg-card p-5", className)}>{children}</div>;
+  return (
+    <div className={cn("rounded-xl border border-border bg-card p-5 transition-colors hover:border-accent/60", className)}>
+      {children}
+    </div>
+  );
 }
 
 export function Tag({ children }: { children: React.ReactNode }) {

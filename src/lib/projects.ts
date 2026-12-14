@@ -5,6 +5,8 @@ export type Project = {
   description: string;
   stack: string[];
   features: string[];
+  /** Short proof bullets shown on compact cards (home, resume). Omit to show none. */
+  highlights?: string[];
   // Leave a link undefined until you have the real URL. The UI hides missing links.
   live?: string;
   repo?: string;
@@ -32,6 +34,7 @@ export const projects: Project[] = [
       "Stripe Checkout (test mode) shown only for completed, unpaid jobs — payments saved exactly once via a unique session ID and webhook",
       "Customer, technician and admin dashboards with stats charts; ratings, reviews and dark/light mode",
     ],
+    highlights: ["Stripe payments saved exactly once — pay only after the job is done", "Role-based dashboards for customers, technicians and admins"],
     live: "https://fixmate-client-pink.vercel.app/",
     image: "/projects/fixmate-cover.jpg",
     repo: "https://github.com/taminulislam27/fixmate-client",
@@ -52,6 +55,7 @@ export const projects: Project[] = [
       "Double-booking prevention against confirmed bookings — back-to-back bookings are allowed",
       "Ratings and reviews, one per guest per studio, with the average recalculated automatically",
     ],
+    highlights: ["Double-booking prevention — back-to-back bookings allowed", "JWT in an HTTP-only cookie; private pages survive reloads"],
     live: "https://studiospace-client-liard.vercel.app/",
     image: "/projects/studiospace-cover.jpg",
     repo: "https://github.com/taminulislam27/studiospace-client",
@@ -72,6 +76,7 @@ export const projects: Project[] = [
       "Protected product pages with market-wise price tables",
       "Email, Google and GitHub sign-in with BetterAuth",
     ],
+    highlights: ["Daily prices in Bengali digits with market-wise breakdowns", "Top risers/fallers dashboard with skeleton loaders"],
     live: "https://bazar-dor-eight-eta.vercel.app/",
     image: "/projects/bazardor-cover.jpg",
     repo: "https://github.com/taminulislam27/BazarDor",

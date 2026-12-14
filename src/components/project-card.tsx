@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, ExternalLink } from "lucide-react";
+import { ArrowRight, Check, ExternalLink } from "lucide-react";
 import type { Project } from "@/lib/projects";
 import { Card, Tag } from "./section";
 
@@ -19,7 +19,7 @@ function LinkOut({ href, children }: { href: string; children: React.ReactNode }
 
 export function ProjectCard({ project, detailed = false }: { project: Project; detailed?: boolean }) {
   return (
-    <Card className="flex h-full flex-col">
+    <Card className="group flex h-full flex-col">
       {project.image && (
         <div className="relative mb-4 aspect-[16/9] overflow-hidden rounded-lg border border-border bg-muted">
           <Image
@@ -27,12 +27,23 @@ export function ProjectCard({ project, detailed = false }: { project: Project; d
             alt={`Screenshot of ${project.title}`}
             fill
             sizes="(min-width: 1024px) 320px, (min-width: 768px) 50vw, 100vw"
-            className="object-cover object-top"
+            className="object-cover object-top transition-transform duration-300 group-hover:scale-[1.03]"
           />
         </div>
       )}
       <h3 className="text-lg font-semibold">{project.title}</h3>
       <p className="mt-1 text-sm text-muted-foreground">{project.tagline}</p>
+
+      {!detailed && project.highlights && (
+        <ul className="mt-4 space-y-1.5 text-sm text-muted-foreground">
+          {project.highlights.map((h) => (
+            <li key={h} className="flex gap-2">
+              <Check size={15} aria-hidden className="mt-0.5 shrink-0 text-accent" />
+              <span>{h}</span>
+            </li>
+          ))}
+        </ul>
+      )}
 
       {detailed && <p className="mt-4 text-sm leading-relaxed">{project.description}</p>}
 
