@@ -137,15 +137,15 @@ export default async function Home() {
                 </div>
                 <div>
                   <dt className="text-muted-foreground">Focus</dt>
-                  <dd className="font-medium">Full-stack web development</dd>
+                  <dd className="font-medium">MERN stack &amp; Next.js development</dd>
                 </div>
                 <div>
                   <dt className="text-muted-foreground">Open to</dt>
                   <dd className="font-medium">{site.openTo.join(" · ")}</dd>
                 </div>
                 <div>
-                  <dt className="text-muted-foreground">Outside code</dt>
-                  <dd className="font-medium">Japanese, travel, music and movies</dd>
+                  <dt className="text-muted-foreground">Working as</dt>
+                  <dd className="font-medium">Web Developer at BU RADIO · Web Developer Intern at TechWave</dd>
                 </div>
               </dl>
             </Card>
@@ -206,7 +206,7 @@ export default async function Home() {
         className="border-t border-border"
       >
         <div className="grid gap-4 md:grid-cols-2">
-          {resume.experience.map((role) => (
+          {resume.experience.filter((role) => !role.hideOnHome).map((role) => (
             <Card key={`${role.org}-${role.title}`} className="h-full">
               <div className="flex gap-3">
                 <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-muted text-accent">
@@ -232,7 +232,7 @@ export default async function Home() {
       <Section
         id="projects"
         title="Projects"
-        subtitle="Full-stack web apps and a Java desktop system, built to solve real problems."
+        subtitle="Full-stack booking platforms and web apps, built to solve real problems."
         href="/projects"
         hrefLabel="All projects"
         className="border-t border-border"

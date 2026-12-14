@@ -1,0 +1,100 @@
+---
+title: "FixMate"
+summary: "A role-based repair booking platform where verified technicians list services, customers follow each job step by step, and payment happens only after the job is completed."
+---
+
+## Why I built it
+
+Hiring someone to fix a phone, a laptop or an AC is usually a chain of phone calls: you describe the problem, wait for a quote, hope the technician shows up, and argue about the price afterwards. FixMate turns that into a trackable process. Technicians list the repair services they offer, customers book and follow each job from request to completion, and they pay only once the work is actually done.
+
+![FixMate home page with the hero "Broken device? Get it fixed by verified technicians", a service search box and the counts of technicians, active services and completed jobs](/projects/fixmate-home.jpg)
+
+## What it does
+
+FixMate is a three-role marketplace:
+
+- **Customers** browse, search and filter approved repair services (phones, laptops, AC, fridge, TV, home electrical), send a repair request, follow its status step by step, rate the finished job and pay online at the end.
+- **Technicians** list services with photos, turn availability on or off, manage incoming requests (starting, completing or declining each request from the valid next actions for its status) and set the final amount for a completed job.
+- **Admins** approve or reject service listings, manage users and roles, watch every booking, and see total Stripe revenue and recent transactions.
+
+The public site (home, browse services, service details, about) works without an account; booking is role-restricted. Logged-out visitors are sent to sign in and returned to the service page afterwards; technicians and admins see the booking form disabled with an explanation. The server also refuses a second active request for the same service.
+
+## Stack
+
+| Purpose | Technology |
+| --- | --- |
+| Framework | Next.js 15 (App Router) and React 19 |
+| Language | TypeScript |
+| Styling | Tailwind CSS and shadcn/ui (Radix primitives) |
+| Auth | BetterAuth with the MongoDB adapter, bridged to the API with a JWT signed by `jose` |
+| API | Express server ([fixmate-server](https://github.com/taminulislam27/fixmate-server)) with the MongoDB driver |
+| Payments | Stripe Checkout (test mode) with a webhook |
+| Charts and toasts | Recharts and Sonner |
+| Images | ImgBB uploads for technician service photos |
+
+The client code is at [taminulislam27/fixmate-client](https://github.com/taminulislam27/fixmate-client) and the live demo is at [fixmate-client-pink.vercel.app](https://fixmate-client-pink.vercel.app/).
+
+## Technical decisions
+
+### BetterAuth owns the session, the API verifies a JWT
+
+FixMate has two backends concerns split across two places: BetterAuth (in the Next.js app, with a MongoDB adapter) owns registration, sign-in and sessions, while the Express server owns services, bookings and payments. To connect them, the client exchanges its session for a short-lived token: a Next.js route signs a 15-minute JWT (HS256) for the logged-in user, the browser sends it as a Bearer token to the Express API, and the API verifies it and re-reads the user's role from MongoDB on every request. That last step matters: a role change made by an admin takes effect immediately, because the API never trusts the role claim baked into the token.
+
+### Nobody can sign up as admin
+
+Registration asks for a role, phone, area and bio, but "admin" is not an option in the form — and the server enforces the same rule with a hook, so nobody can become an admin by editing the request. The first admin is created by the seed script. Passwords need at least 6 characters with upper and lower case.
+
+### Route protection that survives reloads
+
+Middleware redirects signed-out visitors from private routes to sign-in with a `redirect` parameter, so after signing in they land back where they were. Dashboard layouts additionally check the role on the server. Because the session lives in a cookie rather than client state, reloading any private page keeps you signed in — a logged-in user is never bounced to the login page on refresh.
+
+### Filters live in the URL and run in MongoDB
+
+Search text, category, service mode and sorting are URL query parameters (`/services?category=AC`), and the filtering, sorting and pagination happen in MongoDB queries on the server. Reloading or sharing a filtered view reproduces it exactly, and the database only returns the page being displayed.
+
+### Pay only after completion, exactly once
+
+The Pay button appears only for jobs that are completed and unpaid. After Stripe Checkout, the success page asks the server to verify the checkout session; the server then stores the payment with the Stripe session ID as a unique field, and the Stripe webhook runs the same save — whichever arrives second finds the record already there (`409`-style duplicate protection), so a payment can never be recorded twice. Payments are handled in Stripe test mode, so no real card is charged.
+
+### A timeline built from status history
+
+Every status change on a booking is appended to a `statusHistory` array on the server. The customer's job tracker is a visual stepper rendered from that array, so the timeline always shows the real, timestamped path a job took — requested, accepted, in progress, completed — instead of a guessed current step.
+
+## Challenges
+
+- **Two auth systems, one user.** BetterAuth sessions had to reach a separate Express API without giving the client a long-lived credential. The 15-minute JWT exchange plus re-reading the role from MongoDB on every request was the compromise: short-lived tokens, always-current permissions.
+- **Exactly-once payments.** The browser redirect and the Stripe webhook race each other, and either can be retried. Making the Stripe session ID unique in MongoDB and treating a duplicate save as success turned a race condition into an idempotent operation.
+- **Keeping filters honest.** Moving search, filtering and sorting into MongoDB query parameters meant reloads, shared links and pagination all had to agree on the same state — the URL became the single source of truth.
+- **Role rules in more than one place.** Hiding the booking form for technicians and admins is a UX nicety; the real enforcement is server-side, including refusing duplicate active requests.
+
+## Structure
+
+```text
+fixmate-client/
+  app/            public pages, sign-in/up, dashboards per role
+  components/     sidebar, stat cards, service cards, timeline tracker
+  lib/            BetterAuth setup, token exchange, API client
+  middleware.ts   session guard with redirect-back support
+
+fixmate-server/
+  Express API     services, bookings requests, payments, users
+  MongoDB         services, bookings (+ statusHistory), payments, users
+```
+
+## Deployment
+
+Both halves are deployed on Vercel (client and server separately). Production needs matching `JWT_SECRET` values on both sides, the MongoDB connection string, the ImgBB key, Stripe keys and webhook secret, and the public site URL registered as the BetterAuth base URL and as the server's allowed CORS origin. The seed scripts create the demo accounts and sample data, and must run client-first, then server.
+
+## Future improvements
+
+- Real-money Stripe mode with refunds for cancelled completed jobs.
+- Technician availability calendars instead of a simple on/off toggle.
+- Notifications (email or in-app) when a request changes status.
+- A receipt/invoice PDF for completed payments, using the `jspdf` dependency already in the stack.
+
+## What I learned
+
+- **Bridge sessions explicitly.** When a frontend auth library and a separate API meet, a short-lived signed token plus a server-side role lookup is safer than trusting client claims.
+- **Design for the webhook arriving twice.** Idempotency keys (here, the Stripe session ID) turn at-least-once delivery into exactly-once effects.
+- **Let the URL hold the state.** Filters in query params make views reloadable, shareable and testable for free.
+- **Enforce rules on the server.** Hiding a form is feedback; refusing the request is enforcement. FixMate does both.

@@ -4,7 +4,7 @@ export const uses = [
   {
     title: "This website",
     items: [
-      { name: "Next.js 15 and React 19", note: "App Router, server components" },
+      { name: "Next.js 16 and React 19", note: "App Router, server components" },
       { name: "TypeScript", note: "across the whole codebase" },
       { name: "Tailwind CSS v4", note: "styling, with light and dark themes" },
       { name: "MDX", note: "blog posts and case studies are files in the repo" },
@@ -26,12 +26,14 @@ export const uses = [
   {
     title: "Frameworks and services",
     items: [
-      { name: "Next.js and React", note: "BazarDor, FitLog and this site" },
+      { name: "Next.js and React", note: "FixMate, StudioSpace, BazarDor and this site" },
       { name: "Node.js" },
+      { name: "Express.js", note: "FixMate and StudioSpace APIs" },
       { name: "FastAPI" },
       { name: "WordPress" },
-      { name: "MongoDB Atlas", note: "BazarDor" },
-      { name: "BetterAuth", note: "BazarDor sign-in" },
+      { name: "MongoDB Atlas", note: "FixMate, StudioSpace and BazarDor" },
+      { name: "BetterAuth", note: "sign-in for FixMate, StudioSpace and BazarDor" },
+      { name: "Stripe", note: "FixMate Checkout (test mode)" },
     ],
   },
   {

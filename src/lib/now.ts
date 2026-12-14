@@ -3,7 +3,7 @@
 
 export const now = {
   /** Month of the last update, "YYYY-MM". */
-  updated: "2026-10",
+  updated: "2026-12",
   intro: "A snapshot of what I'm focused on right now. I update it about once a month.",
   sections: [
     {
@@ -17,8 +17,9 @@ export const now = {
     {
       title: "Teaching and leading",
       items: [
-        "Teaching programming, DSA and problem-solving as a Jr. Coding Instructor at Kishor Coder.",
+        "Teaching programming, DSA and problem-solving as an Instructor Superior at Kishor Coder.",
         "Teaching ICT and Mathematics at DS Academy.",
+        "Building BU RADIO's web presence with the MERN stack, and interning as a web developer at TechWave Developers.",
         "Serving as Joint R&D Secretary at the Barishal University IT Society.",
         "Representing the University of Barishal as Campus Ambassador for the International AI Builders Congress (26 December 2026).",
       ],
@@ -27,13 +28,13 @@ export const now = {
       title: "Building and writing",
       items: [
         "This website, with Next.js, TypeScript and Tailwind CSS.",
-        "Full-stack projects such as BazarDor and FitLog.",
+        "Full-stack projects such as FixMate, StudioSpace and BazarDor.",
         "Posts on programming and learning, on Medium and here.",
       ],
     },
     {
       title: "Looking for",
-      items: ["Internship opportunities.", "Students to mentor, and projects to collaborate on."],
+      items: ["A MERN / Next.js developer internship, remote or in Bangladesh.", "Students to mentor, and projects to collaborate on."],
     },
   ],
 } as const;

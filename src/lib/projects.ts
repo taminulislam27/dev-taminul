@@ -19,6 +19,46 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    slug: "fixmate",
+    title: "FixMate",
+    tagline: "Book verified technicians for device and home appliance repairs — and pay only after the job is done.",
+    description:
+      "A role-based repair booking platform. Customers browse verified services, send repair requests and follow each job step by step; technicians list services, manage requests and set the final amount; admins approve listings, manage users and monitor jobs and Stripe revenue.",
+    stack: ["Next.js 15", "React 19", "TypeScript", "Tailwind CSS", "shadcn/ui", "BetterAuth", "MongoDB", "Express", "Stripe", "Recharts"],
+    features: [
+      "Browse, search, filter and sort repair services in MongoDB via URL query params, so filters survive a reload",
+      "Role-restricted repair requests, with duplicates refused by the server",
+      "Step-by-step job timeline built from the server's status history, from requested to completed",
+      "Stripe Checkout (test mode) shown only for completed, unpaid jobs — payments saved exactly once via a unique session ID and webhook",
+      "Customer, technician and admin dashboards with stats charts; ratings, reviews and dark/light mode",
+    ],
+    live: "https://fixmate-client-pink.vercel.app/",
+    image: "/projects/fixmate-cover.jpg",
+    repo: "https://github.com/taminulislam27/fixmate-client",
+    featured: true,
+    caseStudy: true,
+  },
+  {
+    slug: "studiospace",
+    title: "StudioSpace",
+    tagline: "A peer-to-peer marketplace to discover, book and host creative studios by the hour.",
+    description:
+      "Hosts list photo studios, film stages, podcast lounges, music suites and art workshops with cover and gallery images. Creators check real availability and book hourly slots, with overlapping confirmed bookings rejected so no space is ever double-booked.",
+    stack: ["Next.js", "JavaScript", "Tailwind CSS 4", "DaisyUI", "BetterAuth", "MongoDB", "Express", "JWT"],
+    features: [
+      "Five categories with text search and sorting by newest, rating or price",
+      "Full studio CRUD for hosts, with ImgBB cover and gallery uploads",
+      "Hourly bookings from 1 to 12 hours with a live price summary; guests can cancel pending bookings",
+      "Double-booking prevention against confirmed bookings — back-to-back bookings are allowed",
+      "Ratings and reviews, one per guest per studio, with the average recalculated automatically",
+    ],
+    live: "https://studiospace-client-liard.vercel.app/",
+    image: "/projects/studiospace-cover.jpg",
+    repo: "https://github.com/taminulislam27/studiospace-client",
+    featured: true,
+    caseStudy: true,
+  },
+  {
     slug: "bazardor",
     title: "BazarDor (বাজার দর)",
     tagline: "Daily grocery prices across Bangladesh's markets, in one place.",
@@ -55,7 +95,7 @@ export const projects: Project[] = [
     live: "https://fit-log-theta-bice.vercel.app/",
     image: "/projects/fitlog-cover.jpg",
     repo: "https://github.com/taminulislam27/Fit-Log",
-    featured: true,
+    featured: false,
     caseStudy: true,
   },
   {
@@ -72,7 +112,7 @@ export const projects: Project[] = [
       "Simulated live tracking through a current stop index, kept in sync by periodic database polling",
     ],
     image: "/projects/bus-tracker-cover.jpg",
-    featured: true,
+    featured: false,
     caseStudy: true,
     note: "Team desktop project built with Team ByteBrains. There is no public demo or repository for this one.",
   },

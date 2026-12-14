@@ -9,10 +9,10 @@ const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL ?? vercelUrl ?? "http://localh
 export const site = {
   name: "Taminul Islam",
   shortName: "Taminul",
-  designation: "Full Stack Developer",
-  title: "Taminul Islam | Full Stack Developer",
+  designation: "MERN Stack Developer",
+  title: "Taminul Islam | MERN Stack Developer",
   description:
-    "Taminul Islam is a Full Stack Developer and Computer Science and Engineering student at the University of Barishal, building web apps with Next.js, TypeScript and modern databases.",
+    "Taminul Islam is a MERN stack developer and Computer Science and Engineering student at the University of Barishal, building full-stack web apps with MongoDB, Express, React, Node.js and Next.js.",
   url: siteUrl,
   email: "taminulislam27@gmail.com",
   // Phone number in international format, digits and leading + only. Use phoneDisplay for the formatted version.
@@ -21,9 +21,9 @@ export const site = {
   // WhatsApp number in international format, digits only (Bangladesh: 880 + number without the leading 0).
   whatsapp: "8801784870352",
   ngl: "https://ngl.link/taminul2",
-  tagline: "Full Stack Developer building useful web apps with Next.js, TypeScript and modern databases.",
+  tagline: "MERN stack developer building useful web apps with Next.js and modern databases.",
   intro:
-    "I'm a Full Stack Developer and CSE student at the University of Barishal. I build web apps with Next.js and TypeScript, solve algorithmic problems, and teach others to code.",
+    "I'm a full-stack developer (MERN + Next.js) and CSE student at the University of Barishal. I build web apps, solve algorithmic problems in C/C++, and teach others to code.",
   openTo: ["Internships", "Mentoring", "Collaboration"],
 } as const;
 
@@ -57,7 +57,10 @@ export const stats = [
 export const timeline = [
   { period: "Aug 2024 – Aug 2028", role: "BSc in CSE", org: "University of Barishal", status: "Ongoing" },
   { period: "Jan 2024 – Present", role: "ICT & Mathematics Teacher", org: "DS Academy", status: "Ongoing" },
-  { period: "Jul 2026 – Present", role: "Jr. Coding Instructor", org: "Kishor Coder", status: "Ongoing" },
+  { period: "Dec 2026 – Present", role: "Web Developer", org: "BU RADIO, University of Barishal", status: "Ongoing" },
+  { period: "Nov 2026 – Jan 2027", role: "Web Developer Intern", org: "TechWave Developers", status: "Ongoing" },
+  { period: "Nov 2026 – Present", role: "Instructor Superior", org: "Kishor Coder", status: "Ongoing" },
+  { period: "Jul 2026 – Nov 2026", role: "Jr. Coding Instructor", org: "Kishor Coder", status: "Ended" },
   { period: "Nov 2025 – Present", role: "Joint R&D Secretary", org: "Barishal University IT Society (BUITS)", status: "Ongoing" },
   { period: "Jan 2026 – Aug 2026", role: "Associate IT Executive", org: "Barishal University Science Club (BUSC)", status: "Ended" },
   { period: "Jul 2025 – Dec 2025", role: "Campus Ambassador", org: "Phitron", status: "Ended" },
@@ -65,12 +68,11 @@ export const timeline = [
 ] as const;
 
 export const aboutParagraphs = [
-  "I'm Taminul Islam, a Computer Science and Engineering student at the University of Barishal in Bangladesh.",
-  "I got into programming because I was curious about how technology works, and that curiosity never wore off. I started with C and C++, and competitive programming turned learning into a daily habit. I've solved over 1,000 problems across Codeforces, CodeChef and LeetCode, and I take part in university and national contests, including ICPC.",
-  "Along the way I found that I enjoy explaining things almost as much as solving them. I teach ICT and Mathematics at DS Academy, and today I'm a Junior Coding Instructor at Kishor Coder, where I teach programming, data structures and problem-solving, and help students debug their own code.",
-  "I also like working with communities. I serve as Joint R&D Secretary at the Barishal University IT Society, where I plan workshops, contests and bootcamps, and I've previously been a Campus Ambassador for Phitron and Shohoj Coding and part of the IT team at the University Science Club. In 2025 I was named Best Performer at Phitronista'25.",
-  "These days I'm building full-stack projects with Next.js and TypeScript, such as BazarDor, a grocery price tracker for Bangladesh's markets, and FitLog, a workout library and daily planner. I also write about what I learn on Medium.",
-  "Outside code, I'm learning Japanese and enjoy travelling, music and movies.",
+  "I'm Taminul Islam, a Computer Science and Engineering student at the University of Barishal. I build full-stack web applications with the MERN stack (MongoDB, Express, React, Node.js) and Next.js, and I'm looking for a MERN / Next.js developer internship, remote or in Bangladesh.",
+  "Competitive programming built my problem-solving foundation: I've solved 1,000+ problems across Codeforces, CodeChef and LeetCode, mostly in C/C++, and competed in university and national contests including ICPC.",
+  "Alongside development, I teach and lead. At Kishor Coder I progressed from Junior Coding Instructor to Instructor Superior, leading a team of 5–7 junior instructors and a learner community of 1,000+ members. As a Web Developer at BU RADIO — Barishal University's first student-run campus radio — I'm building its web presence with the MERN stack, and I'm interning as a web developer at TechWave Developers.",
+  "I also serve as Joint R&D Secretary at the Barishal University IT Society (BUITS), where I plan workshops, contests and bootcamps. In 2025 I was named Best Performer at Phitronista'25.",
+  "My recent projects include FixMate, a role-based repair booking platform with Stripe payments; StudioSpace, a marketplace for booking creative studios by the hour; and BazarDor, a grocery price tracker for Bangladesh's markets — all built with Next.js, TypeScript and MongoDB.",
 ] as const;
 
 export const contactCards = [

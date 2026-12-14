@@ -1,8 +1,22 @@
 // Web version of the resume. Keep in sync with site.ts timeline.
 
+export type ExperienceItem = {
+  title: string;
+  org: string;
+  period: string;
+  /** e.g. "Part-time · Hybrid". Optional; leave out when not stated. */
+  type?: string;
+  /** True hides this role on the home page Experience section (it still shows on /resume). */
+  hideOnHome?: boolean;
+  points: string[];
+};
+
 export const resume = {
   // The PDF lives in /public. Set to null to hide the Download button.
   pdf: "/Taminul-Islam-Resume.pdf" as string | null,
+
+  summary:
+    "I'm a Computer Science & Engineering student at the University of Barishal and a MERN stack developer (MongoDB, Express, React, Node.js) who also builds with Next.js and TypeScript. I solve problems in C/C++ (1,000+ problems across Codeforces, CodeChef and LeetCode), currently work as a Web Developer at BU RADIO, lead a team of junior coding instructors at Kishor Coder, and I'm looking for a MERN / Next.js developer internship, remote or in Bangladesh.",
 
   education: [
     {
@@ -15,19 +29,54 @@ export const resume = {
 
   experience: [
     {
+      title: "Web Developer",
+      org: "BU RADIO, University of Barishal",
+      period: "Dec 2026 – Present",
+      type: "Part-time · Hybrid",
+      points: [
+        "Developing and maintaining BU RADIO's web presence with the MERN stack and responsive design, strengthening the digital home of Barishal University's first student-run campus radio.",
+        "Supporting its mission to connect the BU community through student success stories, interviews, cultural programmes and university activities.",
+        "Working with the BU RADIO team on the platform that lets listeners stay connected from anywhere.",
+      ],
+    },
+    {
+      title: "Web Developer Intern",
+      org: "TechWave Developers",
+      period: "Nov 2026 – Jan 2027",
+      type: "Internship · Remote",
+      points: [
+        "Building and supporting web development tasks, projects and hands-on assignments as part of the TechWave Developers internship programme.",
+        "Completing assigned work to team guidelines and delivery standards, with regular technical training and mentorship.",
+      ],
+    },
+    {
+      title: "Instructor Superior",
+      org: "Kishor Coder",
+      period: "Nov 2026 – Present",
+      type: "Part-time · Remote",
+      points: [
+        "Leading a team of 5–7 junior coding instructors, assigning module design, curriculum design and lecture production.",
+        "Reviewing the team's work, giving feedback to improve content quality, and hosting planning meetings.",
+        "Supporting a learner community of 1,000+ members.",
+      ],
+    },
+    {
       title: "Jr. Coding Instructor",
       org: "Kishor Coder",
-      period: "Jul 2026 – Present",
+      period: "Jul 2026 – Nov 2026",
+      type: "Internship",
       points: [
-        "Conduct coding classes on programming, data structures and problem-solving.",
-        "Mentor students through coding assignments and debugging sessions.",
-        "Prepare coding exercises, assessments and learning materials.",
+        "Taught programming and problem-solving to school and college students in live online classes.",
+        "Designed curriculum and lecture slides, and recorded lectures using OBS Studio and Camtasia.",
+        "Explained C, C++ and Python concepts with real-life examples and clear visualisations.",
+        "Mentored students through assignments and debugging, helping them understand why their solutions failed, and created coding exercises and assessments.",
       ],
     },
     {
       title: "ICT & Mathematics Teacher",
       org: "DS Academy",
       period: "Jan 2024 – Present",
+      hideOnHome: true,
       points: [
         "Teach ICT and Mathematics to students of various academic levels.",
         "Develop structured lesson plans and study materials.",
@@ -64,15 +113,17 @@ export const resume = {
       period: "Jul 2025 – Dec 2025",
       points: ["Supported CS students, community response and event management."],
     },
-  ],
+  ] as ExperienceItem[],
 
   achievements: [
+    "Batch Winner, Academic Problem-Solving Hackathon 1.0 — OneByZero Edu (11th Batch, April 2026)",
     "Best Performer, Phitronista'25 (Phitron, 2025)",
     "Excellent Leader of June 2025 (Shohoj Coding)",
-    "Batch Winner, Academic Problem-Solving Hackathon 1.0 (OneByZero Edu, April 2026)",
+    "Organizer, Hult Prize 2025–26 (University of Barishal)",
+    "Campus Ambassador for the International AI Builders Congress (2026)",
     "13th place, BU IUPC'26 (Feb 2026)",
     "Participated in ICPC Preliminary with team BU_Titans (Nov 2025)",
-    "Solved 1,000+ problems on Codeforces, CodeChef and LeetCode",
+    "Solved 1,000+ problems across Codeforces, CodeChef (2★) and LeetCode",
   ],
 
   certifications: [
@@ -81,9 +132,12 @@ export const resume = {
   ],
 
   skills: [
-    { group: "Languages", items: ["C/C++", "Java", "Python", "JavaScript", "TypeScript", "SQL (MySQL)", "HTML/CSS"] },
-    { group: "Frameworks", items: ["Next.js", "React", "Node.js", "Tailwind CSS", "FastAPI", "WordPress"] },
-    { group: "Tools", items: ["Git", "GitHub", "MongoDB", "Google Cloud Platform", "VS Code"] },
-    { group: "Strengths", items: ["Problem solving", "Teaching", "Leadership", "Teamwork"] },
+    { group: "Languages", items: ["JavaScript", "TypeScript", "C", "C++", "Java", "Python", "SQL", "HTML", "CSS"] },
+    { group: "Frameworks & Libraries", items: ["React", "Next.js", "Node.js", "Express.js", "Tailwind CSS", "DaisyUI", "shadcn/ui"] },
+    { group: "Database & Auth", items: ["MongoDB", "BetterAuth", "JWT", "Stripe"] },
+    { group: "Tools", items: ["Git", "GitHub", "Vercel", "VS Code"] },
+    { group: "Strengths", items: ["Problem solving", "Teaching & mentoring", "Leadership", "Communication"] },
   ],
+
+  languages: ["English (Fluent)", "Bangla (Native)", "Hindi (Conversational)"],
 };

@@ -1,0 +1,93 @@
+---
+title: "StudioSpace"
+summary: "A peer-to-peer marketplace for creative workspaces and production studios, with hourly booking, host confirm/decline workflow and double-booking prevention."
+---
+
+## Why I built it
+
+Finding a decent podcast room or photo studio for two hours usually means messaging several owners, hoping the slot they quote is actually free, and discovering the deposit only at the end. StudioSpace makes availability real: hosts list their spaces with photos and hourly rates, creators see what is free, and the server refuses any booking that overlaps a confirmed one.
+
+![StudioSpace home page with the hero "Find the room where your next shoot happens" and buttons to explore studios or host a space](/projects/studiospace-home.jpg)
+
+## What it does
+
+- **Discover studios:** five categories (photo studios, sound stages, podcast rooms, music suites, art workshops) with category filters, text search and sorting by newest, rating or price.
+- **Full listing CRUD:** hosts add, view, update and delete listings, with cover and gallery images uploaded through ImgBB.
+- **Hourly booking:** requests last 1 to 12 hours with a live price summary; bookings carry Pending, Confirmed, Completed and Cancelled status badges, and guests can cancel pending bookings.
+- **Host workflow:** hosts confirm or decline requests from My Studio Listings.
+- **Ratings and reviews:** star ratings and written reviews, one per guest per studio, with the studio's average recalculated automatically.
+- **Authentication:** email/password and Google sign-in with BetterAuth (MongoDB adapter), password rules checked live on registration.
+
+You can try it by registering a new account (or with Google) on the [live site](https://studiospace-client-liard.vercel.app/).
+
+## Stack
+
+| Purpose | Technology |
+| --- | --- |
+| Framework | Next.js (App Router, JavaScript) |
+| Styling | Tailwind CSS 4 and DaisyUI 5, with `next-themes` for light/dark mode |
+| Auth | BetterAuth with the MongoDB adapter and Google OAuth; JWT stored in an HTTPOnly cookie |
+| API | Express server ([studiospace-server](https://github.com/taminulislam27/studiospace-server), live at [studiospace-server-beryl-xi.vercel.app](https://studiospace-server-beryl-xi.vercel.app)) with MongoDB Atlas |
+| Images | ImgBB uploads |
+
+The client code is at [taminulislam27/studiospace-client](https://github.com/taminulislam27/studiospace-client).
+
+## Technical decisions
+
+### Double-booking prevention on the server
+
+Availability is not a mock calendar: when a booking request is created, the server checks it against the studio's **Confirmed** bookings. An overlap — for example 11:00–13:00 against an existing 10:00–12:00 confirmation — is rejected with a message naming the conflicting slot. Bookings that merely touch, such as 12:00–14:00 right after a booking ending at 12:00, are allowed, because the check treats the end of one booking and the start of the next as private time per booking rather than shared. The booking form also shows the taken slots, so most conflicts are prevented before submitting.
+
+### A first-party cookie that reaches a separate API
+
+The JWT lives in an HTTPOnly cookie, which means the browser must send it to the Express API without third-party-cookie problems. StudioSpace solves this in `next.config`: requests to `/backend/*` are rewritten to the server URL, so the browser only ever talks to its own origin and the cookie stays first-party — including on Vercel, where cross-domain cookies would be blocked as third-party.
+
+### Protected mutations, private pages that survive reloads
+
+The Express API answers `401 Unauthorized` to unauthenticated mutations, and the client hides or disables booking actions it cannot legally perform. Private pages (my bookings, my listings, add studio) stay signed in across reloads because the session comes from the cookie, not from in-memory client state.
+
+### One review per guest, averages recomputed
+
+A guest can review a studio once. When a review is created or changed, the server recomputes the studio's average rating from all its reviews, so the number on the card, the sort-by-rating order and the detail page always agree.
+
+### Live price summary in the booking form
+
+The form multiplies the studio's hourly rate by the chosen duration (capped at 12 hours) and shows the total — including the deposit where the listing has one — before anything is submitted. Status badges then track the booking through Pending, Confirmed, Completed and Cancelled.
+
+## Challenges
+
+- **Overlap logic with an edge case.** The rule "no overlap with confirmed bookings" is easy to state and easy to get wrong at the boundary: a booking ending exactly when the next begins must be allowed, while a one-hour overlap must not. Explicit start/end comparisons, covered by trying both cases on the live site, settled it.
+- **Cookies across two deployments.** Client and server live on different Vercel domains, which makes a plain HTTPOnly cookie third-party. The `/backend/*` rewrite proxy was the fix that kept the cookie first-party without exposing the token to JavaScript.
+- **Keeping availability truthful.** Taken slots shown in the form come from confirmed bookings only — pending requests do not block time, because a host may decline them; the confirmation step re-checks at the moment of confirming.
+
+## Structure
+
+```text
+app/          routes: home, studios, studio details, add/edit studio,
+              my listings, my bookings, dashboard, auth, about
+components/   navbar, footer, hero slider, studio form, booking modal,
+              reviews, skeletons
+lib/          BetterAuth setup, API helper, constants, formatting,
+              image-upload helpers
+public/       studio illustrations used by the sample listings
+```
+
+The API is a separate Express + MongoDB server (`studiospace-server`), seeded once with sample studios.
+
+## Deployment
+
+Client and server are both deployed on Vercel. Production needs the MongoDB URI, the BetterAuth secret shared with the correct production base URL (no trailing slash), the Google OAuth client credentials, the ImgBB key, the server URL for the rewrite proxy, and a `JWT_SECRET` identical on both sides. Google sign-in additionally needs the production callback URI registered in Google Cloud Console. In MongoDB Atlas, network access must allow Vercel to connect.
+
+## Future improvements
+
+- A calendar view for hosts showing a week of confirmed bookings at a glance.
+- Deposits and payment through a payment gateway, with the price summary becoming a real checkout.
+- Search by location and capacity in addition to category and text.
+- Automatic completion of bookings whose end time has passed.
+
+## What I learned
+
+- **Availability is a server fact, not a UI decoration.** Showing taken slots helps, but only the server-side overlap check against confirmed bookings actually prevents double-booking.
+- **Mind the boundary.** "Ends exactly when the next starts" is the case booking rules get wrong; testing back-to-back requests on purpose caught it.
+- **Same-origin proxies simplify cookies.** Rewriting `/backend/*` to the API kept the JWT first-party across two Vercel deployments, which removed a whole class of cookie bugs.
+- **Recompute derived numbers at the source.** Recalculating a rating average whenever a review changes keeps sorting, cards and detail pages consistent by construction.
